@@ -44,6 +44,9 @@ hors ligne, installable depuis le navigateur sans Play Store.
 > de tuiles. L'app ne met en cache que les tuiles consultées (max 600).
 > Évolution prévue : packs régionaux PMTiles + MapLibre.
 
+- 🎬 فيديو توضيحي صغير في صفحة التحميل (`promo-video.js`، 20 ثانية
+  بالصوت، مضغوط ويتحمل غير ملي يضغط المستخدم على زر التشغيل)
+
 ## صفحة التحميل / Page de téléchargement
 
 `landing.html` — صفحة تعريف وتحميل احترافية (hero، مميزات، شرح التثبيت
