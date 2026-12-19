@@ -1,0 +1,56 @@
+# 🏔️ GPS الأطلس — Atlas GPS Maroc
+
+تطبيق ويب مجاني (PWA) لخريطة الأطلس المغربي: كيخدم بالإنترنت وبلا إنترنت،
+ويتثبت في التلفون من المتصفح بلا Play Store.
+
+Application web gratuite (PWA) : carte de l'Atlas marocain, en ligne et
+hors ligne, installable depuis le navigateur sans Play Store.
+
+## المميزات / Fonctionnalités
+
+- 🗺️ خريطة OpenStreetMap (Leaflet) لجهة مراكش والأطلس الكبير
+- 📍 تحديد الموقع بـGPS (كيخدم بلا إنترنت) مع دائرة الدقة
+- 💬 مشاركة الموقع في واتساب: الإحداثيات + رابط Google Maps
+- 📴 بلا إنترنت: الصفحة والبلاطات اللي شفتي كيتخزنو في التلفون
+  (service worker) — حرّك الخريطة على منطقتك وانت متصل قبل ما تخرج
+- 🏘️ أماكن جاهزة: مراكش، آيت أورير، أوريكا، إمليل، توبقال، أوكايمدن،
+  أسني، أمزميز، آيت بن حدو، ورزازات، دمنات، أوزود
+- 🌐 العربية / Français
+- ⬇️ قابل للتثبيت في التلفون (PWA)
+- 💾 آخر موقع كيتسجل في التلفون
+
+## ملاحظة مهمة على الخرائط بلا إنترنت
+
+سياسة OpenStreetMap كتمنع تحميل البلاطات بالجملة. لهذا التطبيق كيخزن
+غير البلاطات اللي شفتي فعلاً (حتى 600 بلاطة). للنسخة الكاملة من بعد:
+حزم مناطق بصيغة PMTiles من بيانات OSM (Geofabrik) + MapLibre.
+
+> Note : la politique d'OpenStreetMap interdit le téléchargement massif
+> de tuiles. L'app ne met en cache que les tuiles consultées (max 600).
+> Évolution prévue : packs régionaux PMTiles + MapLibre.
+
+## التشغيل محلياً / Lancer en local
+
+```bash
+cd atlas-gps
+python3 -m http.server 8000
+# افتح http://localhost:8000
+```
+
+GPS والتثبيت كيحتاجو HTTPS (ولا localhost).
+
+## النشر / Déploiement
+
+المشروع ملفات ثابتة فقط (`index.html`, `sw.js`, `manifest.webmanifest`,
+`icons/`). ينشر على GitHub Pages ولا Cloudflare Pages بحال مشروع
+Hotels Marrakech: كل push على `main` كينشر تلقائياً.
+
+## الربح / Monétisation
+
+مجاني للمستخدمين. الربح المخطط: إعلانات (AdSense من بعد ما تجي الزيارات
+ويتقبل الموقع). كاينة بلاصة إعلانية مخصصة في الصفحة.
+
+## من إعداد / Auteur
+
+**Youssef Oumalk** — مراكش، المغرب 🇲🇦
+الخريطة © OpenStreetMap contributors

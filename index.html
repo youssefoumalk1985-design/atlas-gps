@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPS الأطلس — Atlas GPS Maroc</title>
+<meta name="description" content="خريطة الأطلس المغربي بلا إنترنت: موقعك GPS، قرى ومسارات، ومشاركة موقعك في واتساب. Carte de l'Atlas marocain hors ligne.">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f2e1d;color:#fff}
+header{padding:10px 14px;background:linear-gradient(135deg,#14532d,#166534);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1}
+.badge{font-size:12px;padding:4px 10px;border-radius:999px;background:#ffffff2b}
+.badge.off{background:#b91c1c}
+button{font:inherit;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:700}
+.btn-lang{background:#fff;color:#14532d;padding:8px 12px}
+#map{height:52vh;min-height:320px;background:#dbe7dc}
+.panel{padding:14px;max-width:760px;margin:auto}
+.coords{background:#ffffff14;border:1px solid #ffffff2e;border-radius:16px;padding:14px;text-align:center}
+.coords .big{font-size:22px;font-weight:800;direction:ltr;letter-spacing:.5px}
+.coords .small{opacity:.85;font-size:13px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grid button{width:100%}
+.primary{background:#22c55e;color:#052e16}.wa{background:#25d366;color:#052e16}
+.ghost{background:#ffffff1f;color:#fff;border:1px solid #ffffff3a}
+.wide{grid-column:1/-1}
+select,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid #ffffff3a;background:#123c26;color:#fff;margin-top:12px}
+.note{background:#fef9c3;color:#713f12;border-radius:14px;padding:12px;font-size:14px;line-height:1.7;margin-top:12px}
+.ad{margin-top:14px;border:1px dashed #ffffff55;border-radius:14px;padding:16px;text-align:center;opacity:.75;font-size:13px}
+footer{padding:14px;text-align:center;font-size:12px;opacity:.8;line-height:1.7}
+a{color:#86efac}
+@media(max-width:480px){.coords .big{font-size:18px}header h1{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="t-title">🏔️ GPS الأطلس</h1>
+  <span class="badge" id="net">…</span>
+  <button class="btn-lang" id="langBtn" type="button">Français</button>
+</header>
+
+<div id="map" aria-label="Map"></div>
+
+<main class="panel">
+  <section class="coords" aria-live="polite">
+    <div id="t-mypos">موقعي الآن</div>
+    <div class="big" id="coords">— , —</div>
+    <div class="small" id="acc"></div>
+  </section>
+
+  <div class="grid">
+    <button class="primary" id="locateBtn" type="button">📍 حدد موقعي</button>
+    <button class="wa" id="shareBtn" type="button">💬 شارك في واتساب</button>
+    <button class="ghost" id="copyBtn" type="button">نسخ الإحداثيات</button>
+    <button class="ghost" id="installBtn" type="button" hidden>⬇️ ثبّت التطبيق</button>
+  </div>
+
+  <select id="placeSel" aria-label="Places"></select>
+
+  <div class="note" id="t-offline"></div>
+  <div class="ad" id="t-ad"></div>
+</main>
+
+<footer>
+  <span id="t-credit"></span><br>
+  © <span id="year"></span> Youssef Oumalk — Atlas GPS
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+const PLACES=[
+ {ar:"مراكش",fr:"Marrakech",lat:31.6295,lon:-7.9811},
+ {ar:"آيت أورير",fr:"Aït Ourir",lat:31.5650,lon:-7.6660},
+ {ar:"أوريكا (ستي فاطمة)",fr:"Ourika (Setti Fatma)",lat:31.2270,lon:-7.6710},
+ {ar:"إمليل",fr:"Imlil",lat:31.1350,lon:-7.9190},
+ {ar:"جبل توبقال",fr:"Mont Toubkal",lat:31.0595,lon:-7.9160},
+ {ar:"أوكايمدن",fr:"Oukaïmeden",lat:31.2040,lon:-7.8550},
+ {ar:"أسني",fr:"Asni",lat:31.2470,lon:-7.9830},
+ {ar:"أمزميز",fr:"Amizmiz",lat:31.2130,lon:-8.2510},
+ {ar:"آيت بن حدو",fr:"Aït Benhaddou",lat:31.0470,lon:-7.1319},
+ {ar:"ورزازات",fr:"Ouarzazate",lat:30.9335,lon:-6.9370},
+ {ar:"دمنات",fr:"Demnate",lat:31.7330,lon:-7.0000},
+ {ar:"أوزود",fr:"Ouzoud",lat:32.0140,lon:-6.7190}
+];
+const T={
+ ar:{dir:"rtl",langBtn:"Français",title:"🏔️ GPS الأطلس",mypos:"موقعي الآن",locate:"📍 حدد موقعي",share:"💬 شارك في واتساب",copy:"نسخ الإحداثيات",copied:"تم النسخ ✅",install:"⬇️ ثبّت التطبيق",online:"متصل 🟢",offlineNet:"بلا إنترنت 🔴",acc:a=>`الدقة: ±${Math.round(a)} متر`,waiting:"كنقلب على موقعك… وافق على إذن الموقع",denied:"ما قدرناش نحددو الموقع. فعّل GPS واسمح للمتصفح بالموقع.",last:"آخر موقع محفوظ",noPos:"حدد موقعك أولاً",choose:"— اختر قرية / مكان في الأطلس —",shareText:(lat,lon)=>`أنا هنا 🏔️\nالإحداثيات: ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,offline:"<b>بلا إنترنت:</b> افتح الخريطة وانت متصل وحرّكها على المنطقة اللي غادي ليها (قرّب وبعّد) باش تتخزن في تلفونك، ومن بعد غادي تخدم بلا إنترنت في نفس المنطقة. موقع GPS كيخدم بلا إنترنت، ولكن مشاركة واتساب خاصها التغطية.",ad:"مساحة إعلانية — الإعلانات غادي تزيد من بعد (AdSense)",credit:'الخريطة © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
+ fr:{dir:"ltr",langBtn:"العربية",title:"🏔️ Atlas GPS",mypos:"Ma position",locate:"📍 Me localiser",share:"💬 Partager sur WhatsApp",copy:"Copier les coordonnées",copied:"Copié ✅",install:"⬇️ Installer l'app",online:"En ligne 🟢",offlineNet:"Hors ligne 🔴",acc:a=>`Précision : ±${Math.round(a)} m`,waiting:"Recherche de votre position… autorisez la localisation",denied:"Position introuvable. Activez le GPS et autorisez le navigateur.",last:"Dernière position enregistrée",noPos:"Localisez-vous d'abord",choose:"— Choisir un village / lieu de l'Atlas —",shareText:(lat,lon)=>`Je suis ici 🏔️\nCoordonnées : ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,offline:"<b>Hors ligne :</b> ouvrez la carte avec internet et déplacez-la sur la zone de votre sortie (zoomez) pour la mettre en cache, elle marchera ensuite sans internet dans cette zone. Le GPS fonctionne hors ligne, mais le partage WhatsApp exige du réseau.",ad:"Espace publicitaire — annonces à venir (AdSense)",credit:'Carte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}
+};
+let lang=localStorage.getItem("atlasLang")||"ar";
+let pos=null;
+try{pos=JSON.parse(localStorage.getItem("atlasLastPos")||"null")}catch(e){}
+
+const map=L.map("map").setView([31.35,-7.85],9);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
+let marker=null,circle=null;
+function drawPos(center){
+  if(!pos)return;
+  const ll=[pos.lat,pos.lon];
+  if(marker)marker.setLatLng(ll);else marker=L.marker(ll).addTo(map);
+  if(circle)circle.setLatLng(ll).setRadius(pos.acc||30);
+  else circle=L.circle(ll,{radius:pos.acc||30,color:"#16a34a"}).addTo(map);
+  if(center)map.setView(ll,Math.max(map.getZoom(),14));
+  document.getElementById("coords").textContent=pos.lat.toFixed(6)+" , "+pos.lon.toFixed(6);
+}
+function applyLang(){
+  const t=T[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=t.dir;
+  document.getElementById("t-title").textContent=t.title;
+  document.getElementById("t-mypos").textContent=t.mypos+(pos&&pos.saved?" ("+t.last+")":"");
+  document.getElementById("locateBtn").textContent=t.locate;
+  document.getElementById("shareBtn").textContent=t.share;
+  document.getElementById("copyBtn").textContent=t.copy;
+  document.getElementById("installBtn").textContent=t.install;
+  document.getElementById("langBtn").textContent=t.langBtn;
+  document.getElementById("t-offline").innerHTML=t.offline;
+  document.getElementById("t-ad").textContent=t.ad;
+  document.getElementById("t-credit").innerHTML=t.credit;
+  const sel=document.getElementById("placeSel");
+  sel.innerHTML=`<option value="">${t.choose}</option>`+PLACES.map((p,i)=>`<option value="${i}">${p[lang]}</option>`).join("");
+  netBadge();
+  if(pos&&pos.acc)document.getElementById("acc").textContent=t.acc(pos.acc);
+}
+function netBadge(){
+  const el=document.getElementById("net"),t=T[lang];
+  el.textContent=navigator.onLine?t.online:t.offlineNet;
+  el.classList.toggle("off",!navigator.onLine);
+}
+addEventListener("online",netBadge);addEventListener("offline",netBadge);
+document.getElementById("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";localStorage.setItem("atlasLang",lang);applyLang()};
+document.getElementById("placeSel").onchange=e=>{
+  const p=PLACES[e.target.value];if(!p)return;
+  map.setView([p.lat,p.lon],13);
+  L.marker([p.lat,p.lon]).addTo(map).bindPopup(p[lang]).openPopup();
+};
+document.getElementById("locateBtn").onclick=()=>{
+  const t=T[lang];
+  document.getElementById("acc").textContent=t.waiting;
+  if(!navigator.geolocation){document.getElementById("acc").textContent=t.denied;return}
+  navigator.geolocation.watchPosition(p=>{
+    pos={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};
+    localStorage.setItem("atlasLastPos",JSON.stringify({...pos,saved:true}));
+    drawPos(true);applyLang();
+  },()=>{document.getElementById("acc").textContent=t.denied},
+  {enableHighAccuracy:true,timeout:20000,maximumAge:5000});
+};
+document.getElementById("shareBtn").onclick=()=>{
+  const t=T[lang];
+  if(!pos){alert(t.noPos);return}
+  const text=encodeURIComponent(t.shareText(pos.lat.toFixed(6),pos.lon.toFixed(6)));
+  open("https://wa.me/?text="+text,"_blank","noopener");
+};
+document.getElementById("copyBtn").onclick=async e=>{
+  const t=T[lang];if(!pos){alert(t.noPos);return}
+  try{await navigator.clipboard.writeText(pos.lat.toFixed(6)+", "+pos.lon.toFixed(6));
+    e.target.textContent=t.copied;setTimeout(applyLang,1500);}catch(err){}
+};
+let deferredInstall=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
+  document.getElementById("installBtn").hidden=false;});
+document.getElementById("installBtn").onclick=async()=>{
+  if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;
+  deferredInstall=null;document.getElementById("installBtn").hidden=true;
+};
+document.getElementById("year").textContent=new Date().getFullYear();
+applyLang();drawPos(false);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
