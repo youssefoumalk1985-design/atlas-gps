@@ -69,6 +69,21 @@ h1{margin:0;font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.02em
 
 /* ---------- Layout ---------- */
 main{max-width:860px;margin:-64px auto 0;padding:0 14px;position:relative;z-index:2}
+
+/* ---------- App update banner ---------- */
+.update-banner{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:16px 18px;
+  border-radius:22px;border:2px solid var(--gold);background:linear-gradient(145deg,#3a2f0d,#241d07);
+  color:#f7ead0;box-shadow:var(--shadow)}
+html[data-theme="light"] .update-banner{background:linear-gradient(145deg,#fff7d6,#ffedb3);color:#4a3803}
+.update-banner .ub-text{flex:1;min-width:0}
+.update-banner b{display:block;font-size:17px;line-height:1.4}
+.update-banner span{display:block;font-size:13.5px;font-weight:650;opacity:.85;line-height:1.6}
+.update-banner a.ub-btn{flex:none;padding:13px 18px;border-radius:15px;text-decoration:none;
+  background:linear-gradient(145deg,#34e374,#16a34a);color:#04240f;font-weight:950;font-size:15px;
+  box-shadow:0 10px 22px rgba(34,197,94,.35)}
+.update-banner button.ub-close{flex:none;width:36px;height:36px;border-radius:12px;
+  background:transparent;color:inherit;font-size:17px;font-weight:900;opacity:.75}
+@media(max-width:520px){.update-banner{flex-wrap:wrap}.update-banner a.ub-btn{width:100%;text-align:center}}
 /* ---------- How-to guide (first thing on entry) ---------- */
 .guide{background:var(--surface);border:2px solid var(--gold);border-radius:26px;
   box-shadow:var(--shadow);padding:20px 18px 16px;margin-bottom:16px}
@@ -800,8 +815,19 @@ $("year").textContent=new Date().getFullYear();
 applyLang();drawPos(false);drawDest();updateRouteUI();
 if(dest&&pos)scheduleRoute();
 setTimeout(()=>map.invalidateSize(),200);
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){
+  const hadController=!!navigator.serviceWorker.controller;let refreshing=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(hadController&&!refreshing){refreshing=true;location.reload()}});
+  navigator.serviceWorker.register("sw.js").then(r=>{
+    r.update().catch(()=>{});
+    setInterval(()=>r.update().catch(()=>{}),3600000);
+    document.addEventListener("visibilitychange",()=>{
+      if(document.visibilityState==="visible")r.update().catch(()=>{})});
+  }).catch(()=>{});
+}
 </script>
+<script src="update-check.js" defer></script>
 <script src="counters.js" defer></script>
 </body>
 </html>

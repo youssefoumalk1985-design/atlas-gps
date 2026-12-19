@@ -47,6 +47,21 @@ hors ligne, installable depuis le navigateur sans Play Store.
 - 🎬 فيديو توضيحي صغير في صفحة التحميل (`promo-video.js`، 20 ثانية
   بالصوت، مضغوط ويتحمل غير ملي يضغط المستخدم على زر التشغيل)
 
+
+## التحديثات / Mises à jour
+
+- محتوى الويب كيتحدث تلقائياً: التطبيق كيحمّل الموقع الحي، وservice
+  worker خدام بـnetwork-first للصفحات والكود (الكاش غير للعمل بلا
+  إنترنت)، وملي توصل نسخة جديدة كتعاود الصفحة التحميل بوحدها.
+- نسخة APK الأصلية: التطبيق كيقارن نسختو المثبتة مع آخر GitHub
+  Release (`update-check.js`)، وإلا كانت نسخة جديدة كيبان بانر فيه
+  زر تحميل APK مباشرة. التثبيت فوق القديم كيحافظ على الإعدادات.
+  أندرويد ما كيسمحش بالتحديث الصامت خارج Play Store، فخاص ضغطة
+  وحدة من المستخدم.
+- عند إصدار نسخة جديدة: زيد `versionCode`/`versionName` في
+  `android-app/AndroidManifest.xml` و`APP_VERSION` في `MainActivity.java`،
+  عاود بني APK، وانشر GitHub Release بوسم `vX.Y.Z` مع `atlas-gps.apk`.
+
 ## صفحة التحميل / Page de téléchargement
 
 `landing.html` — صفحة تعريف وتحميل احترافية (hero، مميزات، شرح التثبيت
