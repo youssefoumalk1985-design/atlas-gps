@@ -181,6 +181,8 @@ padding:13px 20px;border-radius:999px;border:1px solid var(--line);background:va
       <div class="stat"><b>12</b><span id="t-s1">قرية ومكان</span></div>
       <div class="stat"><b>GPS</b><span id="t-s2">بلا إنترنت</span></div>
       <div class="stat"><b>0 DH</b><span id="t-s3">مجاني دائماً</span></div>
+      <div class="stat"><b data-counter-value="visits">—</b><span data-counter-label="visits">زائر دخل</span></div>
+      <div class="stat"><b data-counter-value="downloads">—</b><span data-counter-label="downloads">حمّل التطبيق</span></div>
     </div>
   </div>
 
@@ -450,5 +452,6 @@ if("serviceWorker" in navigator){
  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 </script>
+<script src="counters.js" defer></script>
 </body>
 </html>

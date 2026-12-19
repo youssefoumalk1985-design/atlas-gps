@@ -194,6 +194,8 @@ footer a{color:var(--accent);font-weight:850}
       <div class="stat"><b>12</b><span id="t-stat-places">قرية ومكان</span></div>
       <div class="stat"><b>GPS</b><span id="t-stat-gps">بلا إنترنت</span></div>
       <div class="stat"><b>100%</b><span id="t-stat-free">مجاني</span></div>
+      <div class="stat"><b data-counter-value="visits">—</b><span data-counter-label="visits">زائر دخل</span></div>
+      <div class="stat"><b data-counter-value="downloads">—</b><span data-counter-label="downloads">حمّل التطبيق</span></div>
     </div>
   </div>
   <svg class="mountains" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
@@ -656,5 +658,6 @@ if(dest&&pos)scheduleRoute();
 setTimeout(()=>map.invalidateSize(),200);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+<script src="counters.js" defer></script>
 </body>
 </html>
