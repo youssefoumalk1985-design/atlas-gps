@@ -69,6 +69,23 @@ h1{margin:0;font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.02em
 
 /* ---------- Layout ---------- */
 main{max-width:860px;margin:-64px auto 0;padding:0 14px;position:relative;z-index:2}
+/* ---------- How-to guide (first thing on entry) ---------- */
+.guide{background:var(--surface);border:2px solid var(--gold);border-radius:26px;
+  box-shadow:var(--shadow);padding:20px 18px 16px;margin-bottom:16px}
+.guide-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.guide-badge{width:46px;height:46px;border-radius:15px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,#e8c15a,#c9971f);color:#2a1d00;box-shadow:0 10px 22px rgba(201,151,31,.35)}
+.guide-badge svg{width:27px;height:27px}
+.guide h2{font-size:clamp(21px,5.4vw,28px)}
+.guide-sub{margin:0 0 14px;color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.8}
+.guide-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.guide-step{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:13px 12px}
+.guide-step .num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(145deg,#34e374,#16a34a);color:#04240f;font-weight:950;font-size:15px;margin-bottom:8px}
+.guide-step b{display:block;font-size:15.5px;line-height:1.4;margin-bottom:3px}
+.guide-step span{display:block;color:var(--muted);font-size:13px;font-weight:650;line-height:1.7}
+@media(max-width:640px){.guide-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.guide-steps{grid-template-columns:1fr}}
 .map-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;
   box-shadow:var(--shadow);overflow:hidden}
 #map{height:46vh;min-height:320px;background:#dbe7dc;z-index:0}
@@ -223,6 +240,17 @@ footer a{color:var(--accent);font-weight:850}
 </header>
 
 <main>
+  <section class="guide" id="guideSection" aria-labelledby="t-guide-title">
+    <div class="guide-head">
+      <span class="guide-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15.5 8.5-2 5-5 2 2-5Z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <h2 id="t-guide-title">كيفاش كيخدم التطبيق؟</h2>
+    </div>
+    <p class="guide-sub" id="t-guide-sub"></p>
+    <ol class="guide-steps" id="guideSteps"></ol>
+  </section>
+
   <section class="map-card" id="mapSection" aria-label="Map">
     <div id="map"></div>
     <div class="map-foot" aria-live="polite">
@@ -360,6 +388,15 @@ const PLACES=[
 const T={
  ar:{dir:"rtl",langBtn:"Français",title:"GPS الأطلس",subtitle:"خريطة الأطلس المغربي — بالإنترنت وبلا إنترنت",
   statPlaces:"قرية ومكان",statGps:"بلا إنترنت",statFree:"مجاني",
+  guideTitle:"كيفاش كيخدم التطبيق؟",
+  guideSub:"ست خطوات ساهلة — تبّعهم بالترتيب وغادي توصل لوجهتك:",
+  guideSteps:[
+   ["حدد موقعك","اضغط الزر الأخضر الكبير «حدد موقعي» ووافق على إذن GPS، وغادي تبان بلاصتك في الخريطة."],
+   ["اختار الوجهة","اختار قرية من لتحت، ولا اضغط على أي بلاصة في الخريطة باش تولي هي الوجهة."],
+   ["اختار المواصلات","مشي، سيارة، دراجة، طاكسي ولا حافلة — الطريق والوقت كيتبدلو حسب اختيارك."],
+   ["تبّع الطريق","الخط الأخضر هو الطريق، السهم كيوريك الاتجاه، والمسافة كتنقص وانت غادي حتى توصل."],
+   ["بلا إنترنت","قبل ما تخرج، حرّك الخريطة على منطقتك وانت متصل باش تتخزن. GPS كيخدم بلا تغطية."],
+   ["شارك موقعك","اضغط «شارك في واتساب» باش تصيفط بلاصتك لعائلتك ولا صحابك (خاصها التغطية)."]],
   mypos:"موقعي الآن",locate:"حدد موقعي",share:"شارك في واتساب",copy:"نسخ الإحداثيات",copied:"تم النسخ",
   install:"ثبّت التطبيق في تلفونك",online:"متصل",offlineNet:"بلا إنترنت",
   acc:a=>`الدقة: ±${Math.round(a)} متر`,waiting:"كنقلب على موقعك… وافق على إذن الموقع",
@@ -389,6 +426,15 @@ const T={
   credit:'الخريطة © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
  fr:{dir:"ltr",langBtn:"العربية",title:"Atlas GPS",subtitle:"Carte de l'Atlas marocain — en ligne et hors ligne",
   statPlaces:"villages & lieux",statGps:"hors ligne",statFree:"gratuit",
+  guideTitle:"Comment fonctionne l'app ?",
+  guideSub:"Six étapes simples — suivez-les dans l'ordre pour arriver à destination :",
+  guideSteps:[
+   ["Localisez-vous","Touchez le grand bouton vert « Me localiser », autorisez le GPS, et votre position apparaît sur la carte."],
+   ["Choisissez la destination","Choisissez un village ci-dessous, ou touchez n'importe quel point de la carte pour en faire votre destination."],
+   ["Choisissez le transport","Marche, voiture, vélo, taxi ou bus — l'itinéraire et le temps s'adaptent à votre choix."],
+   ["Suivez la route","La ligne verte est l'itinéraire, la flèche indique la direction, et la distance diminue en avançant."],
+   ["Hors ligne","Avant de partir, déplacez la carte sur votre zone avec internet pour la mettre en cache. Le GPS marche sans réseau."],
+   ["Partagez votre position","Touchez « Partager sur WhatsApp » pour envoyer votre position à vos proches (réseau requis)."]],
   mypos:"Ma position",locate:"Me localiser",share:"Partager sur WhatsApp",copy:"Copier les coordonnées",copied:"Copié",
   install:"Installer l'app sur le téléphone",online:"En ligne",offlineNet:"Hors ligne",
   acc:a=>`Précision : ±${Math.round(a)} m`,waiting:"Recherche de votre position… autorisez la localisation",
@@ -648,6 +694,10 @@ function applyLang(){
   $("t-stat-places").textContent=t.statPlaces;
   $("t-stat-gps").textContent=t.statGps;
   $("t-stat-free").textContent=t.statFree;
+  $("t-guide-title").textContent=t.guideTitle;
+  $("t-guide-sub").textContent=t.guideSub;
+  $("guideSteps").innerHTML=t.guideSteps.map((st,i)=>
+    `<li class="guide-step"><span class="num">${i+1}</span><b>${st[0]}</b><span>${st[1]}</span></li>`).join("");
   $("t-mypos").textContent=t.mypos+(pos&&pos.saved?" ("+t.last+")":"");
   $("locateText").textContent=t.locate;
   $("shareText").textContent=t.share;
