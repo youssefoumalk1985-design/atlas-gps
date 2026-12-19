@@ -129,9 +129,14 @@
   }
 
   var checking = false;
+  var lastCheckAt = 0;
   function check() {
-    if (!navigator.onLine || checking) return;
+    // In-memory 30s dedupe only (focus+visibility fire together); a fresh
+    // page load / app open always checks immediately. Nothing is cached
+    // across opens, so a new release is never hidden.
+    if (!navigator.onLine || checking || Date.now() - lastCheckAt < 30000) return;
     checking = true;
+    lastCheckAt = Date.now();
     // Drop any stale cached result from older versions of this script.
     try { localStorage.removeItem("atlasUpdateCheck"); } catch (e) {}
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
