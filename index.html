@@ -136,6 +136,33 @@ footer a{color:var(--accent);font-weight:850}
 .nav-btn.center{color:#04240f;background:linear-gradient(145deg,#34e374,#16a34a);
   box-shadow:0 10px 22px rgba(34,197,94,.32)}
 .leaflet-container{font:inherit}
+/* ---------- Route / destination ---------- */
+.route-card{margin-top:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:24px;box-shadow:var(--shadow);padding:18px}
+.route-head{display:flex;align-items:center;gap:14px}
+.arrow-wrap{width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 38%,var(--surface2),var(--card));
+  border:2px solid var(--line);position:relative}
+.arrow-wrap .n{position:absolute;top:5px;font-size:11px;font-weight:950;color:var(--gold)}
+#dirArrow{width:40px;height:40px;color:var(--accent);transition:transform .5s ease}
+.route-info{flex:1;min-width:0}
+.route-label{font-size:12px;font-weight:850;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#destName{font-size:clamp(18px,5vw,23px);font-weight:950;line-height:1.3;overflow-wrap:anywhere}
+#routeDist{font-size:clamp(26px,7vw,36px);font-weight:950;color:var(--accent);
+  font-variant-numeric:tabular-nums;line-height:1.15;direction:ltr;text-align:start}
+#routeMeta{color:var(--muted);font-size:13.5px;font-weight:750;min-height:20px}
+.route-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.route-btn{padding:14px 10px;border-radius:16px;font-weight:900;font-size:15px;
+  border:1px solid var(--line);background:var(--surface2);color:var(--text);
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.route-btn svg{width:20px;height:20px;flex:none}
+.route-btn.on{background:linear-gradient(145deg,#34e374,#16a34a);color:#04240f;border-color:transparent}
+.route-hint{margin-top:12px;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.8}
+.dest-pin{background:transparent;border:0}
+.dest-pin div{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
+  background:linear-gradient(145deg,#f59e0b,#dc2626);border:3px solid #fff;
+  box-shadow:0 8px 18px rgba(0,0,0,.4);display:grid;place-items:center}
+.dest-pin span{transform:rotate(45deg);color:#fff;font-weight:950;font-size:15px;line-height:1}
 @media(max-width:520px){
   .header-in{padding:18px 14px 86px}.logo{width:46px;height:46px}
   .pill{padding:6px 9px}.places{grid-template-columns:1fr 1fr}
@@ -195,6 +222,32 @@ footer a{color:var(--accent);font-weight:850}
     </span>
     <span id="locateText">حدد موقعي</span>
   </button>
+
+  <section class="route-card" id="routeCard" aria-live="polite">
+    <div class="route-head">
+      <div class="arrow-wrap" aria-hidden="true">
+        <span class="n">N</span>
+        <svg id="dirArrow" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5 19 21l-7-4.2L5 21Z"/></svg>
+      </div>
+      <div class="route-info">
+        <div class="route-label" id="t-dest-label">الوجهة</div>
+        <div id="destName">—</div>
+        <div id="routeDist">—</div>
+        <div id="routeMeta"></div>
+      </div>
+    </div>
+    <div class="route-btns">
+      <button class="route-btn" id="followBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+        <span id="followText">تبّعني في الخريطة</span>
+      </button>
+      <button class="route-btn" id="clearDestBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <span id="clearDestText">حيّد الوجهة</span>
+      </button>
+    </div>
+    <div class="route-hint" id="t-route-hint"></div>
+  </section>
 
   <div class="actions">
     <button class="action wa" id="shareBtn" type="button">
@@ -277,8 +330,16 @@ const T={
   acc:a=>`الدقة: ±${Math.round(a)} متر`,waiting:"كنقلب على موقعك… وافق على إذن الموقع",
   denied:"ما قدرناش نحددو الموقع. فعّل GPS واسمح للمتصفح بالموقع.",
   last:"آخر موقع محفوظ",noPos:"حدد موقعك أولاً",choose:"— اختر قرية / مكان في الأطلس —",
-  places:"قرى وأماكن الأطلس",placesSub:"اضغط على مكان باش تشوفو في الخريطة",
+  places:"قرى وأماكن الأطلس",placesSub:"اضغط على مكان باش يولي وجهتك وتتبع الطريق ليه",
   navMap:"الخريطة",navLocate:"موقعي",navPlaces:"الأماكن",navShare:"شارك",
+  destLabel:"الوجهة",noDest:"ما اخترتي حتى وجهة",follow:"تبّعني في الخريطة",following:"كنتبّعك…",
+  clearDest:"حيّد الوجهة",customDest:"بلاصة اخترتيها في الخريطة",
+  routeHint:"اختار قرية من لتحت، ولا اضغط على أي بلاصة في الخريطة باش تولي هي الوجهة. السهم كيوريك الاتجاه والمسافة كتنقص وانت غادي.",
+  needGps:"اضغط «حدد موقعي» باش يبدا التتبع",routeOnline:"طريق بالسيارة (إنترنت)",
+  routeOffline:"خط مستقيم — بلا إنترنت",routeLoading:"كنحسب الطريق…",
+  arrived:"وصلتي للوجهة",eta:m=>`تقريباً ${m} دقيقة بالسيارة`,
+  dirs:["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"],
+  toward:d=>`الاتجاه: ${d}`,
   shareText:(lat,lon)=>`أنا هنا\nالإحداثيات: ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,
   offline:"<b>بلا إنترنت:</b> افتح الخريطة وانت متصل وحرّكها على المنطقة اللي غادي ليها (قرّب وبعّد) باش تتخزن في تلفونك، ومن بعد غادي تخدم بلا إنترنت في نفس المنطقة. موقع GPS كيخدم بلا إنترنت، ولكن مشاركة واتساب خاصها التغطية.",
   ad:"مساحة إعلانية — الإعلانات غادي تزيد من بعد (AdSense)",
@@ -290,8 +351,16 @@ const T={
   acc:a=>`Précision : ±${Math.round(a)} m`,waiting:"Recherche de votre position… autorisez la localisation",
   denied:"Position introuvable. Activez le GPS et autorisez le navigateur.",
   last:"Dernière position enregistrée",noPos:"Localisez-vous d'abord",choose:"— Choisir un village / lieu de l'Atlas —",
-  places:"Villages & lieux de l'Atlas",placesSub:"Touchez un lieu pour le voir sur la carte",
+  places:"Villages & lieux de l'Atlas",placesSub:"Touchez un lieu pour en faire votre destination et suivre la route",
   navMap:"Carte",navLocate:"Position",navPlaces:"Lieux",navShare:"Partager",
+  destLabel:"Destination",noDest:"Aucune destination choisie",follow:"Me suivre sur la carte",following:"Suivi en cours…",
+  clearDest:"Effacer la destination",customDest:"Point choisi sur la carte",
+  routeHint:"Choisissez un village ci-dessous, ou touchez n'importe quel point de la carte pour en faire votre destination. La flèche indique la direction et la distance diminue en avançant.",
+  needGps:"Touchez « Me localiser » pour commencer le suivi",routeOnline:"Itinéraire voiture (en ligne)",
+  routeOffline:"Ligne droite — hors ligne",routeLoading:"Calcul de l'itinéraire…",
+  arrived:"Vous êtes arrivé",eta:m=>`environ ${m} min en voiture`,
+  dirs:["nord","nord-est","est","sud-est","sud","sud-ouest","ouest","nord-ouest"],
+  toward:d=>`Direction : ${d}`,
   shareText:(lat,lon)=>`Je suis ici\nCoordonnées : ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,
   offline:"<b>Hors ligne :</b> ouvrez la carte avec internet et déplacez-la sur la zone de votre sortie (zoomez) pour la mettre en cache, elle marchera ensuite sans internet dans cette zone. Le GPS fonctionne hors ligne, mais le partage WhatsApp exige du réseau.",
   ad:"Espace publicitaire — annonces à venir (AdSense)",
@@ -301,6 +370,10 @@ const $=id=>document.getElementById(id);
 let lang=localStorage.getItem("atlasLang")||"ar";
 let pos=null;
 try{pos=JSON.parse(localStorage.getItem("atlasLastPos")||"null")}catch(e){}
+let dest=null;            /* {lat,lon,ar,fr,placeIndex?} */
+try{dest=JSON.parse(localStorage.getItem("atlasDest")||"null")}catch(e){}
+let followMode=false,watchId=null;
+let routePts=null,routeDur=null,routeFor=null,routeTimer=null,routeAbort=null,lastRouteFrom=null;
 
 /* Theme: saved choice, else system preference */
 function applyTheme(theme){
@@ -316,7 +389,7 @@ $("themeBtn").onclick=()=>
 const map=L.map("map").setView([31.35,-7.85],9);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   {maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
-let marker=null,circle=null,placeMarker=null;
+let marker=null,circle=null,destMarker=null,routeLine=null,straightLine=null;
 
 function drawPos(center){
   if(!pos)return;
@@ -324,21 +397,155 @@ function drawPos(center){
   if(marker)marker.setLatLng(ll);else marker=L.marker(ll).addTo(map);
   if(circle)circle.setLatLng(ll).setRadius(pos.acc||30);
   else circle=L.circle(ll,{radius:pos.acc||30,color:"#16a34a",weight:2}).addTo(map);
-  if(center)map.setView(ll,Math.max(map.getZoom(),14));
+  if(center||followMode)map.setView(ll,Math.max(map.getZoom(),followMode?15:14));
   $("coords").textContent=pos.lat.toFixed(6)+" , "+pos.lon.toFixed(6);
   $("gpsState").textContent="GPS ✓";
 }
+const R=6371000,rad=d=>d*Math.PI/180;
+function hav(a,b){
+  const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);
+  const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function bearing(a,b){
+  const y=Math.sin(rad(b.lon-a.lon))*Math.cos(rad(b.lat));
+  const x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-
+          Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lon-a.lon));
+  return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+function fmtDist(m){
+  if(m==null||!isFinite(m))return "—";
+  return m<1000?Math.round(m)+" m":(m/1000).toFixed(m<10000?1:0)+" km";
+}
+/* distance left along the OSRM polyline from the point nearest to pos,
+   plus a look-ahead point for the direction arrow */
+function routeProgress(){
+  if(!routePts||routePts.length<2||!pos)return null;
+  let best=1e18,bestI=0;
+  for(let i=0;i<routePts.length;i++){
+    const d=hav(pos,routePts[i]);
+    if(d<best){best=d;bestI=i}
+  }
+  let left=best;
+  for(let i=bestI;i<routePts.length-1;i++)left+=hav(routePts[i],routePts[i+1]);
+  const ahead=routePts[Math.min(bestI+3,routePts.length-1)];
+  return {left,ahead};
+}
+function drawDest(){
+  if(destMarker){map.removeLayer(destMarker);destMarker=null}
+  if(!dest)return;
+  destMarker=L.marker([dest.lat,dest.lon],{icon:L.divIcon({
+    className:"dest-pin",html:"<div><span>★</span></div>",
+    iconSize:[34,34],iconAnchor:[17,32]})}).addTo(map);
+  destMarker.bindPopup(dest[lang]||dest.ar||"");
+}
+function drawStraight(){
+  if(straightLine){map.removeLayer(straightLine);straightLine=null}
+  if(pos&&dest&&!routePts)
+    straightLine=L.polyline([[pos.lat,pos.lon],[dest.lat,dest.lon]],
+      {color:"#f59e0b",weight:4,dashArray:"8 10",opacity:.95}).addTo(map);
+}
+function updateRouteUI(){
+  const t=T[lang];
+  $("t-dest-label").textContent=t.destLabel;
+  $("t-route-hint").textContent=t.routeHint;
+  $("followText").textContent=followMode?t.following:t.follow;
+  $("followBtn").classList.toggle("on",followMode);
+  $("followBtn").setAttribute("aria-pressed",String(followMode));
+  $("clearDestText").textContent=t.clearDest;
+  if(!dest){
+    $("destName").textContent=t.noDest;
+    $("routeDist").textContent="—";
+    $("routeMeta").textContent="";
+    $("dirArrow").style.transform="rotate(0deg)";
+    return;
+  }
+  $("destName").textContent=dest[lang]||dest.ar||t.customDest;
+  if(!pos){
+    $("routeDist").textContent="—";
+    $("routeMeta").textContent=t.needGps;
+    return;
+  }
+  const prog=routeProgress();
+  const dist=prog?prog.left:hav(pos,dest);
+  const brg=bearing(pos,prog?prog.ahead:dest);
+  $("routeDist").textContent=fmtDist(dist);
+  $("dirArrow").style.transform=`rotate(${brg}deg)`;
+  const dirName=t.dirs[Math.round(brg/45)%8];
+  let meta=dist<60?t.arrived:t.toward(dirName);
+  meta+=" · "+(routePts?t.routeOnline:t.routeOffline);
+  if(routePts&&routeDur&&dist>=60)
+    meta+=" · "+t.eta(Math.max(1,Math.round(routeDur/60)));
+  $("routeMeta").textContent=meta;
+  drawStraight();
+}
+async function fetchRoute(){
+  if(!pos||!dest)return;
+  const key=dest.lat.toFixed(5)+","+dest.lon.toFixed(5);
+  if(!navigator.onLine){routePts=null;routeDur=null;updateRouteUI();return}
+  if(routeFor===key&&lastRouteFrom&&hav(pos,lastRouteFrom)<60){updateRouteUI();return}
+  if(routeAbort)routeAbort.abort();
+  routeAbort=new AbortController();
+  const from={lat:pos.lat,lon:pos.lon};
+  try{
+    const url=`https://router.project-osrm.org/route/v1/driving/${from.lon},${from.lat};${dest.lon},${dest.lat}?overview=full&geometries=geojson`;
+    const res=await fetch(url,{signal:routeAbort.signal});
+    const data=await res.json();
+    const route=data&&data.routes&&data.routes[0];
+    if(!route)throw new Error("no route");
+    routePts=route.geometry.coordinates.map(c=>({lat:c[1],lon:c[0]}));
+    routeDur=route.duration;routeFor=key;lastRouteFrom=from;
+    if(routeLine)map.removeLayer(routeLine);
+    routeLine=L.polyline(routePts.map(p=>[p.lat,p.lon]),
+      {color:"#16a34a",weight:6,opacity:.9}).addTo(map);
+  }catch(err){
+    if(err&&err.name==="AbortError")return;
+    routePts=null;routeDur=null;routeFor=null;
+    if(routeLine){map.removeLayer(routeLine);routeLine=null}
+  }
+  updateRouteUI();
+}
+function scheduleRoute(){
+  clearTimeout(routeTimer);
+  routeTimer=setTimeout(fetchRoute,600);
+}
+function setDest(d,fit){
+  dest=d;
+  routePts=null;routeDur=null;routeFor=null;lastRouteFrom=null;
+  if(routeLine){map.removeLayer(routeLine);routeLine=null}
+  if(dest)localStorage.setItem("atlasDest",JSON.stringify(dest));
+  else localStorage.removeItem("atlasDest");
+  drawDest();updateRouteUI();
+  document.querySelectorAll(".place").forEach((el,j)=>
+    el.classList.toggle("active",!!dest&&dest.placeIndex===j));
+  $("placeSel").value=dest&&dest.placeIndex!=null?String(dest.placeIndex):"";
+  if(dest&&pos&&fit)
+    map.fitBounds([[pos.lat,pos.lon],[dest.lat,dest.lon]],{padding:[40,40]});
+  else if(dest&&fit)map.setView([dest.lat,dest.lon],13);
+  if(dest)scheduleRoute();
+}
 function goPlace(i){
   const p=PLACES[i];if(!p)return;
-  map.setView([p.lat,p.lon],13);
-  if(placeMarker)placeMarker.setLatLng([p.lat,p.lon]);
-  else placeMarker=L.marker([p.lat,p.lon]).addTo(map);
-  placeMarker.bindPopup(p[lang]).openPopup();
-  $("placeSel").value=String(i);
-  document.querySelectorAll(".place").forEach((el,j)=>
-    el.classList.toggle("active",j===i));
+  setDest({lat:p.lat,lon:p.lon,ar:p.ar,fr:p.fr,placeIndex:i},true);
   $("mapSection").scrollIntoView({behavior:"smooth",block:"start"});
+  if(!pos)locate();
 }
+map.on("click",e=>{
+  const t=T[lang];
+  setDest({lat:e.latlng.lat,lon:e.latlng.lng,
+           ar:T.ar.customDest,fr:T.fr.customDest},false);
+  $("routeCard").scrollIntoView({behavior:"smooth",block:"center"});
+  if(!pos)locate();
+});
+map.on("dragstart",()=>{if(followMode){followMode=false;updateRouteUI()}});
+$("followBtn").onclick=()=>{
+  followMode=!followMode;updateRouteUI();
+  if(followMode){if(pos)drawPos(true);locate()}
+};
+$("clearDestBtn").onclick=()=>setDest(null,false);
+addEventListener("online",()=>{netBadge();scheduleRoute()});
+addEventListener("offline",()=>{netBadge();routePts=null;
+  if(routeLine){map.removeLayer(routeLine);routeLine=null}updateRouteUI()});
 const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8" fill="currentColor" stroke="none"/></svg>';
 function renderPlaces(){
   $("placeCards").innerHTML=PLACES.map((p,i)=>
@@ -374,7 +581,11 @@ function applyLang(){
   $("t-credit").innerHTML=t.credit;
   $("placeSel").innerHTML=`<option value="">${t.choose}</option>`+
     PLACES.map((p,i)=>`<option value="${i}">${p[lang]}</option>`).join("");
-  renderPlaces();netBadge();
+  if(dest&&dest.placeIndex!=null)$("placeSel").value=String(dest.placeIndex);
+  renderPlaces();
+  document.querySelectorAll(".place").forEach((el,j)=>
+    el.classList.toggle("active",!!dest&&dest.placeIndex===j));
+  drawDest();netBadge();updateRouteUI();
   if(pos&&pos.acc)$("acc").textContent=t.acc(pos.acc);
 }
 function netBadge(){
@@ -382,7 +593,6 @@ function netBadge(){
   $("netText").textContent=navigator.onLine?t.online:t.offlineNet;
   $("net").classList.toggle("off",!navigator.onLine);
 }
-addEventListener("online",netBadge);addEventListener("offline",netBadge);
 $("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";
   localStorage.setItem("atlasLang",lang);applyLang()};
 $("placeSel").onchange=e=>{if(e.target.value!=="")goPlace(Number(e.target.value))};
@@ -392,11 +602,14 @@ function locate(){
   $("acc").textContent=t.waiting;
   $("mapSection").scrollIntoView({behavior:"smooth",block:"start"});
   if(!navigator.geolocation){$("acc").textContent=t.denied;return}
-  navigator.geolocation.watchPosition(p=>{
+  if(watchId!=null){if(pos)drawPos(true);return}
+  watchId=navigator.geolocation.watchPosition(p=>{
     pos={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};
     localStorage.setItem("atlasLastPos",JSON.stringify({...pos,saved:true}));
-    drawPos(true);applyLang();
-  },()=>{$("acc").textContent=t.denied},
+    $("t-mypos").textContent=T[lang].mypos;
+    $("acc").textContent=T[lang].acc(pos.acc);
+    drawPos(false);updateRouteUI();scheduleRoute();
+  },()=>{$("acc").textContent=T[lang].denied;watchId=null},
   {enableHighAccuracy:true,timeout:20000,maximumAge:5000});
 }
 function share(){
@@ -431,7 +644,8 @@ $("installBtn").onclick=async()=>{
   deferredInstall=null;$("installBtn").hidden=true;
 };
 $("year").textContent=new Date().getFullYear();
-applyLang();drawPos(false);
+applyLang();drawPos(false);drawDest();updateRouteUI();
+if(dest&&pos)scheduleRoute();
 setTimeout(()=>map.invalidateSize(),200);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
