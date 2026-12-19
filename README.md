@@ -1,10 +1,28 @@
+<div align="center">
+
 # 🏔️ GPS الأطلس — Atlas GPS Maroc
 
-تطبيق ويب مجاني (PWA) لخريطة الأطلس المغربي: كيخدم بالإنترنت وبلا إنترنت،
-ويتثبت في التلفون من المتصفح بلا Play Store.
+**تطبيق GPS مجاني لمراكش والأطلس الكبير — ناطق بالدارجة، خريطة أقمار اصطناعية، وبلايص الطريق**
 
-Application web gratuite (PWA) : carte de l'Atlas marocain, en ligne et
-hors ligne, installable depuis le navigateur sans Play Store.
+[![Live App](https://img.shields.io/badge/🌐_Live_App-atlas--gps.pages.dev-16A34A?style=for-the-badge)](https://atlas-gps.pages.dev)
+[![Download](https://img.shields.io/badge/⬇️_Download-landing.html-D4A017?style=for-the-badge)](https://atlas-gps.pages.dev/landing.html)
+[![APK](https://img.shields.io/badge/📱_Android_APK-v1.3.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/youssefoumalk1985-design/atlas-gps/releases/latest/download/atlas-gps.apk)
+[![Free](https://img.shields.io/badge/💯_Free-No_Account-2563EB?style=for-the-badge)](https://atlas-gps.pages.dev/landing.html)
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white)
+![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-7EBC6F?style=flat-square&logo=openstreetmap&logoColor=white)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+
+| 📍 GPS بلا إنترنت | 🔊 ناطق بالدارجة | 🛰️ أقمار اصطناعية | ☕ بلايص الطريق |
+|---|---|---|---|
+| تحديد الموقع والمسافة | دور يمين / يسار / كمل نيشان | Esri World Imagery | مقاهي، مساجد، استراحة، بنزين |
+
+</div>
+
+---
 
 ## المميزات / Fonctionnalités
 
@@ -45,8 +63,7 @@ hors ligne, installable depuis le navigateur sans Play Store.
 - 👥 عدّاد زوار وتحميلات باين في صفحة التحميل والتطبيق
   (`counters.js`، خدمة Abacus المجانية): الزيارة كتحسب مرة وحدة في
   الجلسة، والتحميل ملي كيتضغط زر التثبيت. إلا ما جاوباتش الخدمة،
-  كيبانو آخر أرقام محفوظة في التلفون. هادو عدّادات بسيطة، ماشي
-  Google Analytics — ربط GA4 باقي ما تدارش (pending)
+  كيبانو آخر أرقام محفوظة في التلفون. Google Analytics (GA4) مربوط أيضاً لإحصائيات الزيارات المجهولة
 - 💾 آخر موقع كيتسجل في التلفون
 
 ## ملاحظة مهمة على الخرائط بلا إنترنت
@@ -106,5 +123,11 @@ Hotels Marrakech: كل push على `main` كينشر تلقائياً.
 
 ## من إعداد / Auteur
 
-**Youssef Oumalk** — مراكش، المغرب 🇲🇦
-الخريطة © OpenStreetMap contributors
+**Youssef Oumalk** — مطور ويب، مراكش، المغرب 🇲🇦
+
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://wa.me/212669731146)
+[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white)](https://www.facebook.com/share/1JDUCKpXop/)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/hotelsmarrakech)
+[![Hotels Marrakech](https://img.shields.io/badge/🏨_Hotels_Marrakech-Live-D4A017?style=flat-square)](https://hotels-marrakech.pages.dev)
+
+الخريطة © OpenStreetMap contributors · صور الأقمار © Esri World Imagery
