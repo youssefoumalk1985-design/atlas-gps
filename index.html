@@ -1,65 +1,226 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GPS الأطلس — Atlas GPS Maroc</title>
 <meta name="description" content="خريطة الأطلس المغربي بلا إنترنت: موقعك GPS، قرى ومسارات، ومشاركة موقعك في واتساب. Carte de l'Atlas marocain hors ligne.">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#0b1f16" id="themeColor">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f2e1d;color:#fff}
-header{padding:10px 14px;background:linear-gradient(135deg,#14532d,#166534);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header h1{font-size:19px;margin:0;flex:1}
-.badge{font-size:12px;padding:4px 10px;border-radius:999px;background:#ffffff2b}
-.badge.off{background:#b91c1c}
-button{font:inherit;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:700}
-.btn-lang{background:#fff;color:#14532d;padding:8px 12px}
-#map{height:52vh;min-height:320px;background:#dbe7dc}
-.panel{padding:14px;max-width:760px;margin:auto}
-.coords{background:#ffffff14;border:1px solid #ffffff2e;border-radius:16px;padding:14px;text-align:center}
-.coords .big{font-size:22px;font-weight:800;direction:ltr;letter-spacing:.5px}
-.coords .small{opacity:.85;font-size:13px;margin-top:4px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.grid button{width:100%}
-.primary{background:#22c55e;color:#052e16}.wa{background:#25d366;color:#052e16}
-.ghost{background:#ffffff1f;color:#fff;border:1px solid #ffffff3a}
-.wide{grid-column:1/-1}
-select,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid #ffffff3a;background:#123c26;color:#fff;margin-top:12px}
-.note{background:#fef9c3;color:#713f12;border-radius:14px;padding:12px;font-size:14px;line-height:1.7;margin-top:12px}
-.ad{margin-top:14px;border:1px dashed #ffffff55;border-radius:14px;padding:16px;text-align:center;opacity:.75;font-size:13px}
-footer{padding:14px;text-align:center;font-size:12px;opacity:.8;line-height:1.7}
-a{color:#86efac}
-@media(max-width:480px){.coords .big{font-size:18px}header h1{font-size:17px}}
+:root{
+  --bg:#0b1f16;--bg2:#0e2a1d;--surface:#122e20;--surface2:#173a29;
+  --card:#143324;--line:rgba(255,255,255,.10);--text:#f2f7f3;--muted:#a9c2b2;
+  --accent:#2ee06f;--accent-ink:#04240f;--gold:#e8c15a;--wa:#25d366;
+  --shadow:0 18px 40px rgba(0,0,0,.35);--radius:20px;
+  --header-a:#0a3520;--header-b:#14532d;--note-bg:#2a2410;--note-ink:#f3df9e;
+}
+html[data-theme="light"]{
+  --bg:#eef4ef;--bg2:#e3eee5;--surface:#ffffff;--surface2:#f3f8f4;
+  --card:#ffffff;--line:rgba(10,50,30,.12);--text:#10241a;--muted:#52705e;
+  --accent:#16a34a;--accent-ink:#ffffff;--gold:#b8860b;
+  --shadow:0 16px 36px rgba(20,60,40,.14);
+  --header-a:#0e4a2c;--header-b:#1a7a45;--note-bg:#fff7d6;--note-ink:#6b5310;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100%;background:linear-gradient(180deg,var(--bg2),var(--bg) 320px);
+  color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;
+  line-height:1.55;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- Header ---------- */
+header{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(160deg,var(--header-b),var(--header-a) 70%)}
+header .mountains{position:absolute;inset:auto 0 0 0;width:100%;height:118px;display:block;pointer-events:none}
+.header-in{position:relative;max-width:860px;margin:auto;padding:22px 18px 92px}
+.topbar{display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.logo{width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,#ffffff2e,#ffffff10);border:1px solid #ffffff3d;
+  box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.logo svg{width:34px;height:34px}
+h1{margin:0;font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.subtitle{margin:2px 0 0;color:#d8ecdd;font-size:14px;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;
+  padding:7px 12px;border-radius:999px;background:#ffffff22;border:1px solid #ffffff35;color:#fff;white-space:nowrap}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#2ee06f;box-shadow:0 0 0 4px #2ee06f33}
+.pill.off .dot{background:#ff5a5a;box-shadow:0 0 0 4px #ff5a5a33}
+.icon-btn{width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:#ffffff22;border:1px solid #ffffff35;color:#fff;font-weight:900}
+.icon-btn svg{width:20px;height:20px}
+.lang-btn{height:42px;padding:0 14px;border-radius:14px;background:#fff;color:#0e4a2c;font-weight:900;flex:none}
+.hero-stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.stat{background:#ffffff1c;border:1px solid #ffffff2e;border-radius:16px;padding:10px 14px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:18px;line-height:1.1}
+.stat span{font-size:12px;color:#d8ecdd;font-weight:700}
+
+/* ---------- Layout ---------- */
+main{max-width:860px;margin:-64px auto 0;padding:0 14px;position:relative;z-index:2}
+.map-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;
+  box-shadow:var(--shadow);overflow:hidden}
+#map{height:46vh;min-height:320px;background:#dbe7dc;z-index:0}
+.map-foot{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.map-foot .where{flex:1;min-width:180px}
+.map-foot .label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.coords{font-size:clamp(17px,4.6vw,23px);font-weight:900;direction:ltr;text-align:start;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.25}
+.acc{font-size:13px;color:var(--muted);font-weight:700;min-height:20px}
+
+.gps-btn{width:100%;margin-top:16px;padding:20px 18px;border-radius:22px;
+  background:linear-gradient(145deg,#34e374,#16a34a);color:#04240f;
+  font-size:clamp(19px,5vw,23px);font-weight:950;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  box-shadow:0 16px 34px rgba(34,197,94,.35),inset 0 1px 0 #ffffff88;
+  transition:transform .15s ease,box-shadow .15s ease}
+.gps-btn:active{transform:scale(.985)}
+.gps-btn .pulse{position:relative;width:34px;height:34px;border-radius:50%;flex:none;
+  background:#04240f;color:#7dffab;display:grid;place-items:center}
+.gps-btn .pulse::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+  border:3px solid #04240f55;animation:pulse 1.8s ease-out infinite}
+.gps-btn svg{width:20px;height:20px}
+@keyframes pulse{0%{transform:scale(.72);opacity:1}100%{transform:scale(1.18);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gps-btn .pulse::after{animation:none}html{scroll-behavior:auto}}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.action{padding:16px 12px;border-radius:18px;font-weight:900;font-size:16px;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  box-shadow:0 8px 20px rgba(0,0,0,.10);transition:transform .15s ease}
+.action:active{transform:scale(.98)}
+.action svg{width:21px;height:21px;flex:none}
+.action.wa{background:linear-gradient(145deg,#2ee06f,#1eb856);color:#04240f;border-color:transparent}
+.action.wide{grid-column:1/-1}
+
+.section{margin-top:30px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+h2{margin:0;font-size:clamp(20px,5vw,26px);font-weight:950;letter-spacing:-.02em}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:650}
+select{width:100%;font:inherit;font-weight:750;padding:14px 16px;border-radius:16px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);margin-bottom:12px}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.place{text-align:start;padding:16px;border-radius:20px;background:var(--card);
+  border:1px solid var(--line);color:var(--text);box-shadow:0 8px 22px rgba(0,0,0,.08);
+  transition:transform .15s ease,border-color .15s ease}
+.place:hover{transform:translateY(-2px);border-color:var(--accent)}
+.place .pin{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px;
+  background:linear-gradient(145deg,#14532d,#22c55e);color:#fff}
+.place .pin svg{width:20px;height:20px}
+.place b{display:block;font-size:16px;line-height:1.35}
+.place span{display:block;margin-top:3px;font-size:12px;color:var(--muted);font-weight:700;direction:ltr;text-align:start;
+  font-variant-numeric:tabular-nums}
+.place.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,224,111,.25)}
+
+.note{margin-top:22px;background:var(--note-bg);color:var(--note-ink);
+  border:1px solid rgba(232,193,90,.45);border-radius:20px;padding:16px 18px;
+  font-size:14.5px;line-height:1.85;font-weight:600}
+.ad{margin-top:14px;border:1.5px dashed var(--line);border-radius:20px;padding:22px 16px;
+  text-align:center;color:var(--muted);font-size:13px;font-weight:750;background:var(--surface2)}
+footer{max-width:860px;margin:auto;padding:26px 18px 8px;text-align:center;
+  color:var(--muted);font-size:12.5px;line-height:1.9;font-weight:650}
+footer a{color:var(--accent);font-weight:850}
+
+/* ---------- Bottom nav ---------- */
+.bottom-nav{position:fixed;inset:auto 0 0 0;z-index:1000;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav .in{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nav-btn{background:transparent;color:var(--muted);border-radius:16px;padding:8px 4px 6px;
+  font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav-btn svg{width:23px;height:23px}
+.nav-btn.active{color:var(--accent);background:var(--surface2)}
+.nav-btn.center{color:#04240f;background:linear-gradient(145deg,#34e374,#16a34a);
+  box-shadow:0 10px 22px rgba(34,197,94,.32)}
+.leaflet-container{font:inherit}
+@media(max-width:520px){
+  .header-in{padding:18px 14px 86px}.logo{width:46px;height:46px}
+  .pill{padding:6px 9px}.places{grid-template-columns:1fr 1fr}
+  #map{height:42vh;min-height:290px}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <h1 id="t-title">🏔️ GPS الأطلس</h1>
-  <span class="badge" id="net">…</span>
-  <button class="btn-lang" id="langBtn" type="button">Français</button>
+  <div class="header-in">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M4 38 17 14l7 11 5-7 15 20Z" fill="#fff" opacity=".95"/><path d="M17 14l4.5 7L17 24l-4-4Z" fill="#bfe9cd"/><circle cx="36" cy="11" r="5" fill="#e8c15a"/></svg>
+        </div>
+        <div>
+          <h1 id="t-title">GPS الأطلس</h1>
+          <p class="subtitle" id="t-subtitle">خريطة الأطلس المغربي — بالإنترنت وبلا إنترنت</p>
+        </div>
+      </div>
+      <span class="pill" id="net"><span class="dot"></span><span id="netText">…</span></span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>
+      </button>
+      <button class="lang-btn" id="langBtn" type="button">Français</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>12</b><span id="t-stat-places">قرية ومكان</span></div>
+      <div class="stat"><b>GPS</b><span id="t-stat-gps">بلا إنترنت</span></div>
+      <div class="stat"><b>100%</b><span id="t-stat-free">مجاني</span></div>
+    </div>
+  </div>
+  <svg class="mountains" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 160 180 70l110 55L430 30l120 70 130-85 150 90 140-60 150 70 140-45 180 90v0H0Z" fill="#ffffff" opacity=".14"/>
+    <path d="M0 160 240 95l130 45L560 55l150 65 170-80 160 75 170-50 230 95H0Z" fill="#04150c" opacity=".35"/>
+    <path d="M430 30l28 17-28 13-24-15Z M680 15l26 16-26 12-22-14Z M970 45l24 14-24 11-20-12Z" fill="#fff" opacity=".85"/>
+  </svg>
 </header>
 
-<div id="map" aria-label="Map"></div>
-
-<main class="panel">
-  <section class="coords" aria-live="polite">
-    <div id="t-mypos">موقعي الآن</div>
-    <div class="big" id="coords">— , —</div>
-    <div class="small" id="acc"></div>
+<main>
+  <section class="map-card" id="mapSection" aria-label="Map">
+    <div id="map"></div>
+    <div class="map-foot" aria-live="polite">
+      <div class="where">
+        <div class="label" id="t-mypos">موقعي الآن</div>
+        <div class="coords" id="coords">— , —</div>
+        <div class="acc" id="acc"></div>
+      </div>
+      <span class="pill" id="gpsState" style="background:var(--surface2);color:var(--muted);border-color:var(--line)">GPS</span>
+    </div>
   </section>
 
-  <div class="grid">
-    <button class="primary" id="locateBtn" type="button">📍 حدد موقعي</button>
-    <button class="wa" id="shareBtn" type="button">💬 شارك في واتساب</button>
-    <button class="ghost" id="copyBtn" type="button">نسخ الإحداثيات</button>
-    <button class="ghost" id="installBtn" type="button" hidden>⬇️ ثبّت التطبيق</button>
+  <button class="gps-btn" id="locateBtn" type="button">
+    <span class="pulse" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+    </span>
+    <span id="locateText">حدد موقعي</span>
+  </button>
+
+  <div class="actions">
+    <button class="action wa" id="shareBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+      <span id="shareText">شارك في واتساب</span>
+    </button>
+    <button class="action" id="copyBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span id="copyText">نسخ الإحداثيات</span>
+    </button>
+    <button class="action wide" id="installBtn" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+      <span id="installText">ثبّت التطبيق في تلفونك</span>
+    </button>
   </div>
 
-  <select id="placeSel" aria-label="Places"></select>
+  <section class="section" id="placesSection">
+    <div class="section-head">
+      <div>
+        <h2 id="t-places">قرى وأماكن الأطلس</h2>
+        <p id="t-places-sub">اضغط على مكان باش تشوفو في الخريطة</p>
+      </div>
+    </div>
+    <select id="placeSel" aria-label="Places"></select>
+    <div class="places" id="placeCards"></div>
+  </section>
 
   <div class="note" id="t-offline"></div>
   <div class="ad" id="t-ad"></div>
@@ -69,6 +230,27 @@ a{color:#86efac}
   <span id="t-credit"></span><br>
   © <span id="year"></span> Youssef Oumalk — Atlas GPS
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigation">
+  <div class="in">
+    <button class="nav-btn active" id="navMap" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>
+      <span id="navMapText">الخريطة</span>
+    </button>
+    <button class="nav-btn center" id="navLocate" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+      <span id="navLocateText">موقعي</span>
+    </button>
+    <button class="nav-btn" id="navPlaces" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3 20 9 8l4 6 3-4 5 10Z"/><path d="M9 8l2 3-2 1.6L7.2 10Z" fill="currentColor" stroke="none"/></svg>
+      <span id="navPlacesText">الأماكن</span>
+    </button>
+    <button class="nav-btn" id="navShare" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+      <span id="navShareText">شارك</span>
+    </button>
+  </div>
+</nav>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -88,86 +270,169 @@ const PLACES=[
  {ar:"أوزود",fr:"Ouzoud",lat:32.0140,lon:-6.7190}
 ];
 const T={
- ar:{dir:"rtl",langBtn:"Français",title:"🏔️ GPS الأطلس",mypos:"موقعي الآن",locate:"📍 حدد موقعي",share:"💬 شارك في واتساب",copy:"نسخ الإحداثيات",copied:"تم النسخ ✅",install:"⬇️ ثبّت التطبيق",online:"متصل 🟢",offlineNet:"بلا إنترنت 🔴",acc:a=>`الدقة: ±${Math.round(a)} متر`,waiting:"كنقلب على موقعك… وافق على إذن الموقع",denied:"ما قدرناش نحددو الموقع. فعّل GPS واسمح للمتصفح بالموقع.",last:"آخر موقع محفوظ",noPos:"حدد موقعك أولاً",choose:"— اختر قرية / مكان في الأطلس —",shareText:(lat,lon)=>`أنا هنا 🏔️\nالإحداثيات: ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,offline:"<b>بلا إنترنت:</b> افتح الخريطة وانت متصل وحرّكها على المنطقة اللي غادي ليها (قرّب وبعّد) باش تتخزن في تلفونك، ومن بعد غادي تخدم بلا إنترنت في نفس المنطقة. موقع GPS كيخدم بلا إنترنت، ولكن مشاركة واتساب خاصها التغطية.",ad:"مساحة إعلانية — الإعلانات غادي تزيد من بعد (AdSense)",credit:'الخريطة © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
- fr:{dir:"ltr",langBtn:"العربية",title:"🏔️ Atlas GPS",mypos:"Ma position",locate:"📍 Me localiser",share:"💬 Partager sur WhatsApp",copy:"Copier les coordonnées",copied:"Copié ✅",install:"⬇️ Installer l'app",online:"En ligne 🟢",offlineNet:"Hors ligne 🔴",acc:a=>`Précision : ±${Math.round(a)} m`,waiting:"Recherche de votre position… autorisez la localisation",denied:"Position introuvable. Activez le GPS et autorisez le navigateur.",last:"Dernière position enregistrée",noPos:"Localisez-vous d'abord",choose:"— Choisir un village / lieu de l'Atlas —",shareText:(lat,lon)=>`Je suis ici 🏔️\nCoordonnées : ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,offline:"<b>Hors ligne :</b> ouvrez la carte avec internet et déplacez-la sur la zone de votre sortie (zoomez) pour la mettre en cache, elle marchera ensuite sans internet dans cette zone. Le GPS fonctionne hors ligne, mais le partage WhatsApp exige du réseau.",ad:"Espace publicitaire — annonces à venir (AdSense)",credit:'Carte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}
+ ar:{dir:"rtl",langBtn:"Français",title:"GPS الأطلس",subtitle:"خريطة الأطلس المغربي — بالإنترنت وبلا إنترنت",
+  statPlaces:"قرية ومكان",statGps:"بلا إنترنت",statFree:"مجاني",
+  mypos:"موقعي الآن",locate:"حدد موقعي",share:"شارك في واتساب",copy:"نسخ الإحداثيات",copied:"تم النسخ",
+  install:"ثبّت التطبيق في تلفونك",online:"متصل",offlineNet:"بلا إنترنت",
+  acc:a=>`الدقة: ±${Math.round(a)} متر`,waiting:"كنقلب على موقعك… وافق على إذن الموقع",
+  denied:"ما قدرناش نحددو الموقع. فعّل GPS واسمح للمتصفح بالموقع.",
+  last:"آخر موقع محفوظ",noPos:"حدد موقعك أولاً",choose:"— اختر قرية / مكان في الأطلس —",
+  places:"قرى وأماكن الأطلس",placesSub:"اضغط على مكان باش تشوفو في الخريطة",
+  navMap:"الخريطة",navLocate:"موقعي",navPlaces:"الأماكن",navShare:"شارك",
+  shareText:(lat,lon)=>`أنا هنا\nالإحداثيات: ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,
+  offline:"<b>بلا إنترنت:</b> افتح الخريطة وانت متصل وحرّكها على المنطقة اللي غادي ليها (قرّب وبعّد) باش تتخزن في تلفونك، ومن بعد غادي تخدم بلا إنترنت في نفس المنطقة. موقع GPS كيخدم بلا إنترنت، ولكن مشاركة واتساب خاصها التغطية.",
+  ad:"مساحة إعلانية — الإعلانات غادي تزيد من بعد (AdSense)",
+  credit:'الخريطة © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
+ fr:{dir:"ltr",langBtn:"العربية",title:"Atlas GPS",subtitle:"Carte de l'Atlas marocain — en ligne et hors ligne",
+  statPlaces:"villages & lieux",statGps:"hors ligne",statFree:"gratuit",
+  mypos:"Ma position",locate:"Me localiser",share:"Partager sur WhatsApp",copy:"Copier les coordonnées",copied:"Copié",
+  install:"Installer l'app sur le téléphone",online:"En ligne",offlineNet:"Hors ligne",
+  acc:a=>`Précision : ±${Math.round(a)} m`,waiting:"Recherche de votre position… autorisez la localisation",
+  denied:"Position introuvable. Activez le GPS et autorisez le navigateur.",
+  last:"Dernière position enregistrée",noPos:"Localisez-vous d'abord",choose:"— Choisir un village / lieu de l'Atlas —",
+  places:"Villages & lieux de l'Atlas",placesSub:"Touchez un lieu pour le voir sur la carte",
+  navMap:"Carte",navLocate:"Position",navPlaces:"Lieux",navShare:"Partager",
+  shareText:(lat,lon)=>`Je suis ici\nCoordonnées : ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,
+  offline:"<b>Hors ligne :</b> ouvrez la carte avec internet et déplacez-la sur la zone de votre sortie (zoomez) pour la mettre en cache, elle marchera ensuite sans internet dans cette zone. Le GPS fonctionne hors ligne, mais le partage WhatsApp exige du réseau.",
+  ad:"Espace publicitaire — annonces à venir (AdSense)",
+  credit:'Carte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}
 };
+const $=id=>document.getElementById(id);
 let lang=localStorage.getItem("atlasLang")||"ar";
 let pos=null;
 try{pos=JSON.parse(localStorage.getItem("atlasLastPos")||"null")}catch(e){}
 
+/* Theme: saved choice, else system preference */
+function applyTheme(theme){
+  document.documentElement.dataset.theme=theme;
+  localStorage.setItem("atlasTheme",theme);
+  $("themeColor").content=theme==="light"?"#0e4a2c":"#0b1f16";
+}
+applyTheme(localStorage.getItem("atlasTheme")||
+  (matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+$("themeBtn").onclick=()=>
+  applyTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
+
 const map=L.map("map").setView([31.35,-7.85],9);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
-let marker=null,circle=null;
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
+let marker=null,circle=null,placeMarker=null;
+
 function drawPos(center){
   if(!pos)return;
   const ll=[pos.lat,pos.lon];
   if(marker)marker.setLatLng(ll);else marker=L.marker(ll).addTo(map);
   if(circle)circle.setLatLng(ll).setRadius(pos.acc||30);
-  else circle=L.circle(ll,{radius:pos.acc||30,color:"#16a34a"}).addTo(map);
+  else circle=L.circle(ll,{radius:pos.acc||30,color:"#16a34a",weight:2}).addTo(map);
   if(center)map.setView(ll,Math.max(map.getZoom(),14));
-  document.getElementById("coords").textContent=pos.lat.toFixed(6)+" , "+pos.lon.toFixed(6);
+  $("coords").textContent=pos.lat.toFixed(6)+" , "+pos.lon.toFixed(6);
+  $("gpsState").textContent="GPS ✓";
+}
+function goPlace(i){
+  const p=PLACES[i];if(!p)return;
+  map.setView([p.lat,p.lon],13);
+  if(placeMarker)placeMarker.setLatLng([p.lat,p.lon]);
+  else placeMarker=L.marker([p.lat,p.lon]).addTo(map);
+  placeMarker.bindPopup(p[lang]).openPopup();
+  $("placeSel").value=String(i);
+  document.querySelectorAll(".place").forEach((el,j)=>
+    el.classList.toggle("active",j===i));
+  $("mapSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8" fill="currentColor" stroke="none"/></svg>';
+function renderPlaces(){
+  $("placeCards").innerHTML=PLACES.map((p,i)=>
+    `<button class="place" type="button" data-i="${i}">
+       <span class="pin">${PIN}</span><b>${p[lang]}</b>
+       <span>${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</span>
+     </button>`).join("");
+  document.querySelectorAll(".place").forEach(el=>
+    el.onclick=()=>goPlace(Number(el.dataset.i)));
 }
 function applyLang(){
   const t=T[lang];
   document.documentElement.lang=lang;document.documentElement.dir=t.dir;
-  document.getElementById("t-title").textContent=t.title;
-  document.getElementById("t-mypos").textContent=t.mypos+(pos&&pos.saved?" ("+t.last+")":"");
-  document.getElementById("locateBtn").textContent=t.locate;
-  document.getElementById("shareBtn").textContent=t.share;
-  document.getElementById("copyBtn").textContent=t.copy;
-  document.getElementById("installBtn").textContent=t.install;
-  document.getElementById("langBtn").textContent=t.langBtn;
-  document.getElementById("t-offline").innerHTML=t.offline;
-  document.getElementById("t-ad").textContent=t.ad;
-  document.getElementById("t-credit").innerHTML=t.credit;
-  const sel=document.getElementById("placeSel");
-  sel.innerHTML=`<option value="">${t.choose}</option>`+PLACES.map((p,i)=>`<option value="${i}">${p[lang]}</option>`).join("");
-  netBadge();
-  if(pos&&pos.acc)document.getElementById("acc").textContent=t.acc(pos.acc);
+  $("t-title").textContent=t.title;
+  $("t-subtitle").textContent=t.subtitle;
+  $("t-stat-places").textContent=t.statPlaces;
+  $("t-stat-gps").textContent=t.statGps;
+  $("t-stat-free").textContent=t.statFree;
+  $("t-mypos").textContent=t.mypos+(pos&&pos.saved?" ("+t.last+")":"");
+  $("locateText").textContent=t.locate;
+  $("shareText").textContent=t.share;
+  $("copyText").textContent=t.copy;
+  $("installText").textContent=t.install;
+  $("langBtn").textContent=t.langBtn;
+  $("t-places").textContent=t.places;
+  $("t-places-sub").textContent=t.placesSub;
+  $("navMapText").textContent=t.navMap;
+  $("navLocateText").textContent=t.navLocate;
+  $("navPlacesText").textContent=t.navPlaces;
+  $("navShareText").textContent=t.navShare;
+  $("t-offline").innerHTML=t.offline;
+  $("t-ad").textContent=t.ad;
+  $("t-credit").innerHTML=t.credit;
+  $("placeSel").innerHTML=`<option value="">${t.choose}</option>`+
+    PLACES.map((p,i)=>`<option value="${i}">${p[lang]}</option>`).join("");
+  renderPlaces();netBadge();
+  if(pos&&pos.acc)$("acc").textContent=t.acc(pos.acc);
 }
 function netBadge(){
-  const el=document.getElementById("net"),t=T[lang];
-  el.textContent=navigator.onLine?t.online:t.offlineNet;
-  el.classList.toggle("off",!navigator.onLine);
+  const t=T[lang];
+  $("netText").textContent=navigator.onLine?t.online:t.offlineNet;
+  $("net").classList.toggle("off",!navigator.onLine);
 }
 addEventListener("online",netBadge);addEventListener("offline",netBadge);
-document.getElementById("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";localStorage.setItem("atlasLang",lang);applyLang()};
-document.getElementById("placeSel").onchange=e=>{
-  const p=PLACES[e.target.value];if(!p)return;
-  map.setView([p.lat,p.lon],13);
-  L.marker([p.lat,p.lon]).addTo(map).bindPopup(p[lang]).openPopup();
-};
-document.getElementById("locateBtn").onclick=()=>{
+$("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";
+  localStorage.setItem("atlasLang",lang);applyLang()};
+$("placeSel").onchange=e=>{if(e.target.value!=="")goPlace(Number(e.target.value))};
+
+function locate(){
   const t=T[lang];
-  document.getElementById("acc").textContent=t.waiting;
-  if(!navigator.geolocation){document.getElementById("acc").textContent=t.denied;return}
+  $("acc").textContent=t.waiting;
+  $("mapSection").scrollIntoView({behavior:"smooth",block:"start"});
+  if(!navigator.geolocation){$("acc").textContent=t.denied;return}
   navigator.geolocation.watchPosition(p=>{
     pos={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};
     localStorage.setItem("atlasLastPos",JSON.stringify({...pos,saved:true}));
     drawPos(true);applyLang();
-  },()=>{document.getElementById("acc").textContent=t.denied},
+  },()=>{$("acc").textContent=t.denied},
   {enableHighAccuracy:true,timeout:20000,maximumAge:5000});
-};
-document.getElementById("shareBtn").onclick=()=>{
+}
+function share(){
   const t=T[lang];
   if(!pos){alert(t.noPos);return}
   const text=encodeURIComponent(t.shareText(pos.lat.toFixed(6),pos.lon.toFixed(6)));
   open("https://wa.me/?text="+text,"_blank","noopener");
-};
-document.getElementById("copyBtn").onclick=async e=>{
+}
+$("locateBtn").onclick=locate;
+$("shareBtn").onclick=share;
+$("copyBtn").onclick=async()=>{
   const t=T[lang];if(!pos){alert(t.noPos);return}
   try{await navigator.clipboard.writeText(pos.lat.toFixed(6)+", "+pos.lon.toFixed(6));
-    e.target.textContent=t.copied;setTimeout(applyLang,1500);}catch(err){}
+    $("copyText").textContent=t.copied;setTimeout(applyLang,1500);}catch(err){}
 };
+function setActiveNav(id){
+  document.querySelectorAll(".nav-btn").forEach(b=>
+    b.classList.toggle("active",b.id===id&&id!=="navLocate"));
+}
+$("navMap").onclick=()=>{setActiveNav("navMap");
+  $("mapSection").scrollIntoView({behavior:"smooth"})};
+$("navLocate").onclick=locate;
+$("navPlaces").onclick=()=>{setActiveNav("navPlaces");
+  $("placesSection").scrollIntoView({behavior:"smooth"})};
+$("navShare").onclick=share;
+
 let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
-  document.getElementById("installBtn").hidden=false;});
-document.getElementById("installBtn").onclick=async()=>{
+  $("installBtn").hidden=false;});
+$("installBtn").onclick=async()=>{
   if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;
-  deferredInstall=null;document.getElementById("installBtn").hidden=true;
+  deferredInstall=null;$("installBtn").hidden=true;
 };
-document.getElementById("year").textContent=new Date().getFullYear();
+$("year").textContent=new Date().getFullYear();
 applyLang();drawPos(false);
+setTimeout(()=>map.invalidateSize(),200);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
