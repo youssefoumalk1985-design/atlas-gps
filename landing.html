@@ -161,6 +161,11 @@ padding:13px 20px;border-radius:999px;border:1px solid var(--line);background:va
 .dev-links a.wa{background:linear-gradient(145deg,#2ee06f,#1eb856);color:var(--ink);border-color:transparent}
 .dev-links a.fb{background:#1877f2;color:#fff;border-color:transparent}
 .dev-links a.kofi{background:#ff5e5b;color:#fff;border-color:transparent}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gallery figure{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.gallery img{width:100%;height:240px;object-fit:cover;display:block}
+.gallery figcaption{padding:14px 16px;font-weight:850}
+.gallery figcaption span{display:block;color:var(--muted);font-size:13px;font-weight:650}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -294,6 +299,18 @@ padding:13px 20px;border-radius:999px;border:1px solid var(--line);background:va
     <p id="t-photo-p">قرى جبلية، مسارات، وطرق بلا تغطية — GPS الأطلس مصاوب لهاد البلايص بالضبط.</p>
   </div></div>
 
+
+  <section id="gallery">
+    <h2>صور حقيقية من الأطلس والرحلة</h2>
+    <p class="sub">جبال الأطلس، قرى جبلية، وراجل في الرحلة هاز تلفونو وكيتبع الطريق — هادا هو الاستعمال الحقيقي ديال GPS الأطلس. · Photos réelles de l'Atlas et de la randonnée.</p>
+    <div class="gallery">
+      <figure><img loading="lazy" src="https://images.pexels.com/photos/5064609/pexels-photo-5064609.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="راجل بحقيبة ظهر هاز هاتفو في الرحلة"><figcaption>راجل هاز هاتفو في الرحلة<span>كيشوف موقعو وكيتبع الطريق بالتلفون</span></figcaption></figure>
+      <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/A_view_on_the_Atlas_Mountains_from_Imlil%2C_Morocco.jpg/1280px-A_view_on_the_Atlas_Mountains_from_Imlil%2C_Morocco.jpg" alt="جبال الأطلس من إمليل"><figcaption>جبال الأطلس من إمليل<span>قمم الأطلس الكبير فوق الوادي</span></figcaption></figure>
+      <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Atlas_Mountains%2C_Hiking.jpg/1280px-Atlas_Mountains%2C_Hiking.jpg" alt="المشي في جبال الأطلس"><figcaption>المشي في الأطلس<span>مسارات جبلية بلا تغطية</span></figcaption></figure>
+      <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/%22Armed%22_village_in_Toubkal_National_Park.jpg/1280px-%22Armed%22_village_in_Toubkal_National_Park.jpg" alt="قرية في منتزه توبقال الوطني"><figcaption>قرية في منتزه توبقال<span>قرى الأطلس اللي كيخدم فيها التطبيق</span></figcaption></figure>
+    </div>
+  </section>
+
   <div class="dev">
     <div class="avatar">YO</div>
     <h2 id="t-dev-h">من إعداد وتطوير Youssef Oumalk</h2>
@@ -325,7 +342,7 @@ padding:13px 20px;border-radius:999px;border:1px solid var(--line);background:va
   <a href="./index.html" id="t-open-app">افتح التطبيق</a> ·
   <a href="https://github.com/youssefoumalk1985-design/atlas-gps" target="_blank" rel="noopener">GitHub</a><br>
   <span id="t-osm">الخريطة © OpenStreetMap contributors</span><br>
-  <span id="t-photos">الصور: الكتبية والأطلس — Paul Macallan (Unsplash) · إمليل — Mounir Neddi (Wikimedia Commons, CC BY-SA) · آيت بن حدو (Wikimedia Commons)</span>
+  <span id="t-photos">الصور: الكتبية والأطلس — Paul Macallan (Unsplash) · إمليل — Mounir Neddi (Wikimedia Commons, CC BY-SA) · آيت بن حدو وإمليل وتوبقال (Wikimedia Commons) · راجل بالهاتف — Kamaji Ogino (Pexels)</span>
 <br><small>الخصوصية: كنستعملو Google Analytics (كوكيز) لحساب الزيارات بإحصائيات مجهولة. موقعك GPS كيبقى في تلفونك وما كيتصيفطش لينا. · Confidentialité : Google Analytics (cookies) pour des statistiques anonymes ; votre position GPS reste sur votre téléphone et ne nous est pas envoyée.</small>
 </footer>
 
@@ -381,7 +398,7 @@ ar:{dir:"rtl",langBtn:"Français",brand:"GPS الأطلس",openTop:"افتح ا�
  photoH:"إمليل، قلب الأطلس الكبير",photoP:"قرى جبلية، مسارات، وطرق بلا تغطية — GPS الأطلس مصاوب لهاد البلايص بالضبط.",
  devH:"من إعداد وتطوير Youssef Oumalk",devP:"مطور ويب — مراكش، المغرب 🇲🇦. صاوب GPS الأطلس وموقع فنادق مراكش باش يخدم الناس في الجبل والمدينة، مجاناً.",
  devWa:"واتساب",devKofi:"ادعم المشروع",devHotels:"موقع فنادق مراكش",
- photos:"الصور: الكتبية والأطلس — Paul Macallan (Unsplash) · إمليل — Mounir Neddi (Wikimedia Commons, CC BY-SA) · آيت بن حدو (Wikimedia Commons)",},
+ photos:"الصور: الكتبية والأطلس — Paul Macallan (Unsplash) · إمليل — Mounir Neddi (Wikimedia Commons, CC BY-SA) · آيت بن حدو وإمليل وتوبقال (Wikimedia Commons) · راجل بالهاتف — Kamaji Ogino (Pexels)",},
 fr:{dir:"ltr",langBtn:"العربية",brand:"Atlas GPS",openTop:"Ouvrir l'app",
  badge:"100% gratuit — sans Play Store",
  h1:'La carte de l\'Atlas dans votre poche, <span class="hl">même hors ligne</span>',
@@ -444,15 +461,10 @@ function setLang(l){lang=l;const t=T[l];
 document.getElementById("langBtn").addEventListener("click",()=>setLang(lang==="ar"?"fr":"ar"));
 setLang(lang);
 
-/* Install: use the browser prompt when available, else open the app
-   (install instructions are on this page). */
-let deferredPrompt=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
-async function install(){
- if(deferredPrompt){deferredPrompt.prompt();
-   try{await deferredPrompt.userChoice;}catch(_){}
-   deferredPrompt=null;return;}
- location.href="./index.html";
+/* Install: download the real Android APK (built by GitHub Actions,
+   published as the latest release). */
+function install(){
+ location.href="https://github.com/youssefoumalk1985-design/atlas-gps/releases/latest/download/atlas-gps.apk";
 }
 ["installBtn","installBtn2","installBtn3"].forEach(id=>
  document.getElementById(id).addEventListener("click",install));
