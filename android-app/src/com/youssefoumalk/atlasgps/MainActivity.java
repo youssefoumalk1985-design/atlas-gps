@@ -16,7 +16,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String APP_VERSION = "1.2.0";
+    private static final String APP_VERSION = "1.3.0";
     private static final String APP_URL = "https://atlas-gps.pages.dev/?appVersion=" + APP_VERSION;
     private static final String FALLBACK_URL = "file:///android_asset/www/index.html";
     private WebView webView;

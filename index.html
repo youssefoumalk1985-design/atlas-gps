@@ -102,7 +102,51 @@ html[data-theme="light"] .update-banner{background:linear-gradient(145deg,#fff7d
 @media(max-width:640px){.guide-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){.guide-steps{grid-template-columns:1fr}}
 .map-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;
-  box-shadow:var(--shadow);overflow:hidden}
+  box-shadow:var(--shadow);overflow:hidden;position:relative}
+.layer-switch{position:absolute;top:12px;inset-inline-end:12px;z-index:600;display:flex;
+  background:rgba(6,24,15,.82);border:1px solid #ffffff40;border-radius:999px;padding:4px;gap:4px;
+  backdrop-filter:blur(8px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.layer-btn{padding:9px 15px;border-radius:999px;background:transparent;color:#e6f2e9;
+  font-weight:950;font-size:14px;display:flex;align-items:center;gap:6px}
+.layer-btn svg{width:17px;height:17px}
+.layer-btn.on{background:linear-gradient(145deg,#34e374,#16a34a);color:#04240f}
+.next-step{margin-top:12px;padding:13px 15px;border-radius:16px;background:var(--surface2);
+  border:1px solid var(--line);font-weight:850;font-size:15.5px;line-height:1.65}
+.next-step:empty{display:none}
+.offroute{margin-top:12px;padding:14px 16px;border-radius:16px;font-weight:950;font-size:16px;
+  background:linear-gradient(145deg,#7f1d1d,#991b1b);color:#fee2e2;border:2px solid #f87171;
+  animation:offpulse 1.2s ease-in-out infinite}
+.offroute[hidden]{display:none}
+@keyframes offpulse{50%{box-shadow:0 0 0 6px rgba(248,113,113,.25)}}
+.voice-btn.on{background:linear-gradient(145deg,#e8c15a,#c9971f);color:#2a1d00;border-color:transparent}
+.poi-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.poi-btn{padding:15px 6px;border-radius:18px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);font-weight:950;font-size:15px;display:flex;flex-direction:column;
+  align-items:center;gap:6px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.poi-btn svg{width:26px;height:26px;color:var(--accent)}
+.poi-btn:active{transform:scale(.98)}
+.poi-status{margin-top:10px;color:var(--muted);font-size:14px;font-weight:750;min-height:22px;line-height:1.7}
+.poi-list{display:grid;gap:10px;margin-top:6px}
+.poi-item{display:flex;align-items:center;gap:12px;text-align:start;width:100%;padding:14px 16px;
+  border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.poi-item .ic{width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,#14532d,#22c55e);color:#fff}
+.poi-item .ic svg{width:22px;height:22px}
+.poi-item b{display:block;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.poi-item span{display:block;color:var(--muted);font-size:13px;font-weight:750}
+.poi-item .go{margin-inline-start:auto;color:var(--accent);font-weight:950;white-space:nowrap}
+.poi-alert{margin-top:12px;padding:14px 16px;border-radius:16px;font-weight:950;font-size:16px;
+  background:linear-gradient(145deg,#3a2f0d,#241d07);color:#f7ead0;border:2px solid var(--gold)}
+html[data-theme="light"] .poi-alert{background:linear-gradient(145deg,#fff7d6,#ffedb3);color:#4a3803}
+.poi-alert[hidden]{display:none}
+.rpoi-toggle{width:100%;padding:15px;border-radius:18px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-weight:950;font-size:16px;
+  display:flex;align-items:center;justify-content:center;gap:9px}
+.rpoi-toggle.on{background:linear-gradient(145deg,#e8c15a,#c9971f);color:#2a1d00;border-color:transparent}
+.rpoi-toggle svg{width:21px;height:21px}
+.poi-pin{background:transparent;border:0}
+.poi-pin div{width:32px;height:32px;border-radius:50%;background:#0e4a2c;border:3px solid #fff;
+  box-shadow:0 8px 18px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font-size:15px}
 #map{height:46vh;min-height:320px;background:#dbe7dc;z-index:0}
 .map-foot{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
 .map-foot .where{flex:1;min-width:180px}
@@ -200,7 +244,8 @@ footer a{color:var(--accent);font-weight:850}
   box-shadow:0 8px 18px rgba(34,197,94,.30)}
 .mode-note{margin-top:10px;color:var(--muted);font-size:13px;font-weight:750;line-height:1.75;
   background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.route-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.route-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:560px){.route-btns{grid-template-columns:1fr 1fr}.route-btns .voice-btn{grid-column:1/-1}}
 .route-btn{padding:14px 10px;border-radius:16px;font-weight:900;font-size:15px;
   border:1px solid var(--line);background:var(--surface2);color:var(--text);
   display:flex;align-items:center;justify-content:center;gap:8px}
@@ -267,6 +312,14 @@ footer a{color:var(--accent);font-weight:850}
   </section>
 
   <section class="map-card" id="mapSection" aria-label="Map">
+    <div class="layer-switch" role="group" aria-label="Map layer">
+      <button class="layer-btn" id="layerMapBtn" type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg>
+        <span id="layerMapText">خريطة</span></button>
+      <button class="layer-btn" id="layerSatBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>
+        <span id="layerSatText">أقمار</span></button>
+    </div>
     <div id="map"></div>
     <div class="map-foot" aria-live="polite">
       <div class="where">
@@ -306,10 +359,17 @@ footer a{color:var(--accent);font-weight:850}
       <button class="mode-btn" type="button" data-mode="bus" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M7 21l1.5-3M17 21l-1.5-3"/><circle cx="8" cy="14.5" r="1.2"/><circle cx="16" cy="14.5" r="1.2"/></svg><span data-mode-label="bus"></span></button>
     </div>
     <div class="mode-note" id="modeNote"></div>
+    <div class="next-step" id="nextStep" aria-live="polite"></div>
+    <div class="offroute" id="offRoute" role="alert" hidden></div>
+    <div class="poi-alert" id="poiAlert" role="status" hidden></div>
     <div class="route-btns">
       <button class="route-btn" id="followBtn" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
         <span id="followText">تبّعني في الخريطة</span>
+      </button>
+      <button class="route-btn voice-btn" id="voiceBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 5.8a9 9 0 0 1 0 12.4"/></svg>
+        <span id="voiceText">الناطق</span>
       </button>
       <button class="route-btn" id="clearDestBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -333,6 +393,43 @@ footer a{color:var(--accent);font-weight:850}
       <span id="installText">ثبّت التطبيق في تلفونك</span>
     </button>
   </div>
+
+  <section class="section" id="poiSection">
+    <div class="section-head">
+      <div>
+        <h2 id="t-poi">بلايص قراب ليك</h2>
+        <p id="t-poi-sub">مقهى، مسجد ولا بلاصة استراحة قراب من موقعك</p>
+      </div>
+    </div>
+    <div class="poi-btns">
+      <button class="poi-btn" type="button" data-poi="cafe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 5.5c0-1 .8-1.2.8-2.2M11 5.5c0-1 .8-1.2.8-2.2"/></svg>
+        <span data-poi-label="cafe">مقهى</span></button>
+      <button class="poi-btn" type="button" data-poi="mosque">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5ZM5 21v-8a7 7 0 0 1 14 0v8M3 21h18M10 21v-4a2 2 0 0 1 4 0v4M12 3V1.5"/></svg>
+        <span data-poi-label="mosque">مسجد</span></button>
+      <button class="poi-btn" type="button" data-poi="rest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7M12 14c-3 0-6-2.2-6-6 3.5 0 6 2 6 6Zm0 0c0-4 2.5-6 6-6 0 3.8-3 6-6 6Z"/><path d="M5 21h14"/></svg>
+        <span data-poi-label="rest">استراحة</span></button>
+    </div>
+    <div class="poi-status" id="poiStatus" aria-live="polite"></div>
+    <div class="poi-list" id="poiList"></div>
+  </section>
+
+  <section class="section" id="routePoiSection">
+    <div class="section-head">
+      <div>
+        <h2 id="t-rpoi">بلايص في الطريق</h2>
+        <p id="t-rpoi-sub">مقاهي ومساجد واستراحات وبنزين وحوانيت على طريقك — كننبهوك قبل ما توصل ليهم</p>
+      </div>
+    </div>
+    <button class="rpoi-toggle" id="rpoiToggle" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+      <span id="rpoiToggleText">تنبيهات البلايص خدامة</span>
+    </button>
+    <div class="poi-status" id="rpoiStatus" aria-live="polite"></div>
+    <div class="poi-list" id="rpoiList"></div>
+  </section>
 
   <section class="section" id="placesSection">
     <div class="section-head">
@@ -409,7 +506,7 @@ const T={
    ["حدد موقعك","اضغط الزر الأخضر الكبير «حدد موقعي» ووافق على إذن GPS، وغادي تبان بلاصتك في الخريطة."],
    ["اختار الوجهة","اختار قرية من لتحت، ولا اضغط على أي بلاصة في الخريطة باش تولي هي الوجهة."],
    ["اختار المواصلات","مشي، سيارة، دراجة، طاكسي ولا حافلة — الطريق والوقت كيتبدلو حسب اختيارك."],
-   ["تبّع الطريق","الخط الأخضر هو الطريق، السهم كيوريك الاتجاه، والمسافة كتنقص وانت غادي حتى توصل."],
+   ["تبّع الطريق","الخط الأخضر هو الطريق، السهم كيوريك الاتجاه، وشعّل «الناطق» باش يوريك الاتجاهات بالصوت وينبهك إلا غلطتي."],
    ["بلا إنترنت","قبل ما تخرج، حرّك الخريطة على منطقتك وانت متصل باش تتخزن. GPS كيخدم بلا تغطية."],
    ["شارك موقعك","اضغط «شارك في واتساب» باش تصيفط بلاصتك لعائلتك ولا صحابك (خاصها التغطية)."]],
   mypos:"موقعي الآن",locate:"حدد موقعي",share:"شارك في واتساب",copy:"نسخ الإحداثيات",copied:"تم النسخ",
@@ -435,6 +532,34 @@ const T={
   dur:(h,m)=>h?`${h} ساعة${m?` و${m} دقيقة`:""}`:`${m} دقيقة`,
   dirs:["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"],
   toward:d=>`الاتجاه: ${d}`,
+  layerMap:"خريطة",layerSat:"أقمار",
+  voice:"الناطق",voiceOn:"الناطق خدام",voiceOff:"الناطق ساكت",
+  voiceHello:"الناطق خدام. غادي نوريك الطريق بالصوت.",
+  voiceNoDest:"الناطق خدام. اختار الوجهة باش نبدا نوريك الطريق.",
+  voiceDest:(name,dist)=>`الوجهة ${name}. المسافة تقريباً ${dist}. تبّع الطريق.`,
+  nextIn:(dist,txt)=>`من بعد ${dist}: ${txt}`,
+  nowTxt:txt=>`دابا: ${txt}`,
+  offRoute:"رد بالك! خرجتي على الطريق. كنعاود نحسب ليك طريق جديدة.",
+  backRoute:"رجعتي للطريق. كمّل.",
+  arrivedVoice:"وصلتي للوجهة. بالصحة والهنا.",
+  poi:"بلايص قراب ليك",poiSub:"مقهى، مسجد ولا بلاصة استراحة قراب من موقعك — اضغط باش تولي وجهتك",
+  poiCats:{cafe:"مقهى",mosque:"مسجد",rest:"بلاصة استراحة"},
+  poiLoading:c=>`كنقلب على ${c} قراب…`,
+  poiNone:c=>`ما لقينا حتى ${c} قريب في الخريطة. جرّب بلاصة أخرى ولا قرّب من مدينة.`,
+  poiErr:"ما قدرناش نقلبو دابا. تأكد من الإنترنت وعاود جرّب.",
+  poiOffline:"القلب على البلايص القراب خاصو الإنترنت.",
+  poiFromMap:"كنقلبو حدا وسط الخريطة — حدد موقعك باش نقلبو حداك نيشان.",
+  poiGo:"امشي ليه",
+  poiCatsAll:{cafe:"مقهى",mosque:"مسجد",rest:"استراحة",fuel:"بنزين",shop:"حانوت",pharmacy:"صيدلية"},
+  rpoi:"بلايص في الطريق",
+  rpoiSub:"مقاهي ومساجد واستراحات وبنزين وحوانيت وصيدليات على طريقك — كننبهوك قبل ما توصل ليهم",
+  rpoiOn:"تنبيهات البلايص خدامة",rpoiOff:"تنبيهات البلايص ساكتة",
+  rpoiNeedRoute:"اختار الوجهة أولاً باش نشوفو البلايص اللي في طريقك.",
+  rpoiLoading:"كنقلبو على البلايص اللي في الطريق…",
+  rpoiNone:"ما لقينا حتى بلاصة معروفة في هاد الطريق في الخريطة.",
+  rpoiErr:"ما قدرناش نقلبو على بلايص الطريق دابا (الإنترنت ولا الخادم مشغول).",
+  rpoiAhead:(name,cat,dist)=>`قراب: ${name} (${cat}) من بعد ${dist}`,
+  rpoiIn:(dist)=>`من بعد ${dist}`,rpoiPassed:"دزتي عليه",
   shareText:(lat,lon)=>`أنا هنا\nالإحداثيات: ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,
   offline:"<b>بلا إنترنت:</b> افتح الخريطة وانت متصل وحرّكها على المنطقة اللي غادي ليها (قرّب وبعّد) باش تتخزن في تلفونك، ومن بعد غادي تخدم بلا إنترنت في نفس المنطقة. موقع GPS كيخدم بلا إنترنت، ولكن مشاركة واتساب خاصها التغطية.",
   ad:"مساحة إعلانية — الإعلانات غادي تزيد من بعد (AdSense)",
@@ -447,7 +572,7 @@ const T={
    ["Localisez-vous","Touchez le grand bouton vert « Me localiser », autorisez le GPS, et votre position apparaît sur la carte."],
    ["Choisissez la destination","Choisissez un village ci-dessous, ou touchez n'importe quel point de la carte pour en faire votre destination."],
    ["Choisissez le transport","Marche, voiture, vélo, taxi ou bus — l'itinéraire et le temps s'adaptent à votre choix."],
-   ["Suivez la route","La ligne verte est l'itinéraire, la flèche indique la direction, et la distance diminue en avançant."],
+   ["Suivez la route","La ligne verte est l'itinéraire, la flèche indique la direction, et activez la « Voix » pour le guidage vocal et l'alerte hors route."],
    ["Hors ligne","Avant de partir, déplacez la carte sur votre zone avec internet pour la mettre en cache. Le GPS marche sans réseau."],
    ["Partagez votre position","Touchez « Partager sur WhatsApp » pour envoyer votre position à vos proches (réseau requis)."]],
   mypos:"Ma position",locate:"Me localiser",share:"Partager sur WhatsApp",copy:"Copier les coordonnées",copied:"Copié",
@@ -473,6 +598,34 @@ const T={
   dur:(h,m)=>h?`${h} h${m?` ${m} min`:""}`:`${m} min`,
   dirs:["nord","nord-est","est","sud-est","sud","sud-ouest","ouest","nord-ouest"],
   toward:d=>`Direction : ${d}`,
+  layerMap:"Carte",layerSat:"Satellite",
+  voice:"Voix",voiceOn:"Voix activée",voiceOff:"Voix coupée",
+  voiceHello:"Guidage vocal activé. Je vais vous indiquer la route.",
+  voiceNoDest:"Guidage vocal activé. Choisissez une destination pour commencer.",
+  voiceDest:(name,dist)=>`Destination ${name}. Distance environ ${dist}. Suivez la route.`,
+  nextIn:(dist,txt)=>`Dans ${dist} : ${txt}`,
+  nowTxt:txt=>`Maintenant : ${txt}`,
+  offRoute:"Attention ! Vous êtes sorti de l'itinéraire. Je recalcule une nouvelle route.",
+  backRoute:"Vous êtes revenu sur l'itinéraire. Continuez.",
+  arrivedVoice:"Vous êtes arrivé à destination. Bon voyage.",
+  poi:"Lieux à proximité",poiSub:"Café, mosquée ou aire de repos près de vous — touchez pour en faire votre destination",
+  poiCats:{cafe:"café",mosque:"mosquée",rest:"aire de repos"},
+  poiLoading:c=>`Recherche de ${c} à proximité…`,
+  poiNone:c=>`Aucun ${c} trouvé à proximité sur la carte. Essayez ailleurs ou près d'une ville.`,
+  poiErr:"Recherche impossible pour le moment. Vérifiez internet et réessayez.",
+  poiOffline:"La recherche de lieux à proximité exige internet.",
+  poiFromMap:"Recherche autour du centre de la carte — localisez-vous pour chercher autour de vous.",
+  poiGo:"Y aller",
+  poiCatsAll:{cafe:"café",mosque:"mosquée",rest:"aire de repos",fuel:"station-service",shop:"magasin",pharmacy:"pharmacie"},
+  rpoi:"Lieux sur la route",
+  rpoiSub:"Cafés, mosquées, aires de repos, stations, magasins et pharmacies sur votre route — alertes avant d'y arriver",
+  rpoiOn:"Alertes lieux activées",rpoiOff:"Alertes lieux coupées",
+  rpoiNeedRoute:"Choisissez d'abord une destination pour voir les lieux sur votre route.",
+  rpoiLoading:"Recherche des lieux sur la route…",
+  rpoiNone:"Aucun lieu connu trouvé sur cet itinéraire dans la carte.",
+  rpoiErr:"Recherche des lieux impossible pour le moment (internet ou serveur occupé).",
+  rpoiAhead:(name,cat,dist)=>`À proximité : ${name} (${cat}) dans ${dist}`,
+  rpoiIn:(dist)=>`dans ${dist}`,rpoiPassed:"déjà passé",
   shareText:(lat,lon)=>`Je suis ici\nCoordonnées : ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,
   offline:"<b>Hors ligne :</b> ouvrez la carte avec internet et déplacez-la sur la zone de votre sortie (zoomez) pour la mettre en cache, elle marchera ensuite sans internet dans cette zone. Le GPS fonctionne hors ligne, mais le partage WhatsApp exige du réseau.",
   ad:"Espace publicitaire — annonces à venir (AdSense)",
@@ -486,6 +639,13 @@ let dest=null;            /* {lat,lon,ar,fr,placeIndex?} */
 try{dest=JSON.parse(localStorage.getItem("atlasDest")||"null")}catch(e){}
 let followMode=false,watchId=null;
 let routePts=null,routeDur=null,routeDistTotal=null,routeFor=null,routeTimer=null,routeAbort=null,lastRouteFrom=null;
+let routeSteps=[],routeCum=[],spokenSteps=new Set(),arrivedSpoken=false;
+let voiceOn=localStorage.getItem("atlasVoice")==="1";
+let offRoute=false,offCount=0,lastRerouteAt=0;
+let mapLayerName=localStorage.getItem("atlasLayer")==="sat"?"sat":"map";
+let poiMarkers=[],poiAbort=null;
+let routePois=[],routePoiFor=null,routePoiAbort=null,alertedPois=new Set();
+let rpoiOn=localStorage.getItem("atlasRpoi")!=="0";
 /* Transport modes -> OSRM profiles (FOSSGIS routing.openstreetmap.de).
    Taxi and bus follow the driving profile; their notes explain the limits. */
 const MODES={walk:{server:"routed-foot",color:"#0284c7"},
@@ -525,8 +685,24 @@ if(window.L&&L.Icon&&L.Icon.Default)L.Icon.Default.mergeOptions({
   iconRetinaUrl:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAABSCAMAAAAhFXfZAAAC91BMVEVMaXEzeak2f7I4g7g3g7cua5gzeKg8hJo3grY4g7c3grU0gLI2frE0daAubJc2gbQwd6QzeKk2gLMtd5sxdKIua5g1frA2f7IydaM0e6w2fq41fK01eqo3grgubJgta5cxdKI1f7AydaQydaMxc6EubJgvbJkwcZ4ubZkwcJwubZgubJcydqUydKIxapgubJctbJcubZcubJcvbJYubJcvbZkubJctbJctbZcubJg2f7AubJcrbZcubJcubJcua5g3grY0fq8ubJcubJdEkdEwhsw6i88vhswuhcsuhMtBjMgthMsrg8srgss6is8qgcs8i9A9iMYtg8spgcoogMo7hcMngMonf8olfso4gr8kfck5iM8jfMk4iM8he8k1fro7itAgesk2hs8eecgzfLcofssdeMg0hc4cd8g2hcsxeLQbdsgZdcgxeLImfcszhM0vda4xgckzhM4xg84wf8Yxgs4udKsvfcQucqhUndROmdM1fK0wcZ8vb5w0eqpQm9MzeKhXoNVcpdYydKNWn9VZotVKltJFjsIwcJ1Rms9OlslLmtH///8+kc9epdYzd6dbo9VHkMM2f7FHmNBClM8ydqVcpNY9hro3gLM9hLczealQmcw3fa46f7A8gLMxc6I3eagyc6FIldJMl9JSnNRSntNNl9JPnNJFi75UnM9ZodVKksg8kM45jc09e6ZHltFBk883gbRBh7pDk9EwcaBzn784g7dKkcY2i81Om9M7j85Llc81is09g7Q4grY/j9A0eqxKmdFFltBEjcXf6fFImdBCiLxJl9FGlNFBi78yiMxVndEvbpo6js74+vx+psPP3+o/ks5HkcpGmNCjwdZCkNDM3ehYoNJEls+lxNkxh8xHks0+jdC1zd5Lg6r+/v/H2ufz9/o3jM3t8/edvdM/k89Th61OiLBSjbZklbaTt9BfptdjmL1AicBHj8hGk9FAgK1dkLNTjLRekrdClc/k7fM0icy0y9tgp9c4jc2NtM9Dlc8zicxeXZn3AAAAQ3RSTlMAHDdTb4yPA+LtnEQmC4L2EmHqB7XA0d0sr478x4/Yd5i1zOfyPkf1sLVq4Nh3FvjxopQ2/STNuFzUwFIwxKaejILpIBEV9wAABhVJREFUeF6s1NdyFEcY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",
   shadowUrl:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAApCAQAAAACach9AAACMUlEQVR4Ae3ShY7jQBAE0Aoz/f9/HTMzhg1zrdKUrJbdx+Kd2nD8VNudfsL/Th///dyQN2TH6f3y/BGpC379rV+S+qqetBOxImNQXL8JCAr2V4iMQXHGNJxeCfZXhSRBcQMfvkOWUdtfzlLgAENmZDcmo2TVmt8OSM2eXxBp3DjHSMFutqS7SbmemzBiR+xpKCNUIRkdkkYxhAkyGoBvyQFEJEefwSmmvBfJuJ6aKqKWnAkvGZOaZXTUgFqYULWNSHUckZuR1HIIimUExutRxwzOLROIG4vKmCKQt364mIlhSyzAf1m9lHZHJZrlAOMMztRRiKimp/rpdJDc9Awry5xTZCte7FHtuS8wJgeYGrex28xNTd086Dik7vUMscQOa8y4DoGtCCSkAKlNwpgNtphjrC6MIHUkR6YWxxs6Sc5xqn222mmCRFzIt8lEdKx+ikCtg91qS2WpwVfBelJCiQJwvzixfI9cxZQWgiSJelKnwBElKYtDOb2MFbhmUigbReQBV0Cg4+qMXSxXSyGUn4UbF8l+7qdSGnTC0XLCmahIgUHLhLOhpVCtw4CzYXvLQWQbJNmxoCsOKAxSgBJno75avolkRw8iIAFcsdc02e9iyCd8tHwmeSSoKTowIgvscSGZUOA7PuCN5b2BX9mQM7S0wYhMNU74zgsPBj3HU7wguAfnxxjFQGBE6pwN+GjME9zHY7zGp8wVxMShYX9NXvEWD3HbwJf4giO4CFIQxXScH1/TM+04kkBiAAAAAElFTkSuQmCC"});
 const map=L.map("map").setView([31.35,-7.85],9);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-  {maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
+const TILE_LAYERS={
+  map:()=>L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {maxZoom:18,attribution:"© OpenStreetMap contributors"}),
+  sat:()=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {maxZoom:18,attribution:"Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics"})
+};
+let tileLayer=TILE_LAYERS[mapLayerName]().addTo(map);
+function setMapLayer(name){
+  mapLayerName=name;localStorage.setItem("atlasLayer",name);
+  if(tileLayer)map.removeLayer(tileLayer);
+  tileLayer=TILE_LAYERS[name]().addTo(map);
+  $("layerMapBtn").classList.toggle("on",name==="map");
+  $("layerSatBtn").classList.toggle("on",name==="sat");
+  $("layerMapBtn").setAttribute("aria-pressed",String(name==="map"));
+  $("layerSatBtn").setAttribute("aria-pressed",String(name==="sat"));
+}
+$("layerMapBtn").onclick=()=>setMapLayer("map");
+$("layerSatBtn").onclick=()=>setMapLayer("sat");
 let marker=null,circle=null,destMarker=null,routeLine=null,straightLine=null;
 
 function drawPos(center){
@@ -557,17 +733,27 @@ function fmtDist(m){
 }
 /* distance left along the OSRM polyline from the point nearest to pos,
    plus a look-ahead point for the direction arrow */
+/* distance from pos to segment a-b (local flat projection, metres) */
+function segProj(p,a,b){
+  const kx=111320*Math.cos(rad(p.lat)),ky=110540;
+  const px=p.lon*kx,py=p.lat*ky,ax=a.lon*kx,ay=a.lat*ky,bx=b.lon*kx,by=b.lat*ky;
+  const dx=bx-ax,dy=by-ay,len2=dx*dx+dy*dy;
+  let t=len2?((px-ax)*dx+(py-ay)*dy)/len2:0;t=Math.max(0,Math.min(1,t));
+  return {d:Math.hypot(px-(ax+t*dx),py-(ay+t*dy)),t};
+}
+function segDist(p,a,b){return segProj(p,a,b).d}
 function routeProgress(){
   if(!routePts||routePts.length<2||!pos)return null;
-  let best=1e18,bestI=0;
-  for(let i=0;i<routePts.length;i++){
-    const d=hav(pos,routePts[i]);
-    if(d<best){best=d;bestI=i}
+  let best=1e18,bestI=0,bestT=0;
+  for(let i=0;i<routePts.length-1;i++){
+    const r=segProj(pos,routePts[i],routePts[i+1]);
+    if(r.d<best){best=r.d;bestI=i;bestT=r.t}
   }
-  let left=best;
-  for(let i=bestI;i<routePts.length-1;i++)left+=hav(routePts[i],routePts[i+1]);
+  const total=routeCum.length?routeCum[routeCum.length-1]:0;
+  const along=(routeCum[bestI]||0)+bestT*((routeCum[bestI+1]||total)-(routeCum[bestI]||0));
+  const left=Math.max(0,total-along);
   const ahead=routePts[Math.min(bestI+3,routePts.length-1)];
-  return {left,ahead};
+  return {left,ahead,offDist:best,bestI,along};
 }
 function drawDest(){
   if(destMarker){map.removeLayer(destMarker);destMarker=null}
@@ -583,6 +769,106 @@ function drawStraight(){
     straightLine=L.polyline([[pos.lat,pos.lon],[dest.lat,dest.lon]],
       {color:"#f59e0b",weight:4,dashArray:"8 10",opacity:.95}).addTo(map);
 }
+/* ---------- Voice guidance (Darija / French) ---------- */
+function speak(text){
+  if(!voiceOn||!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=lang==="ar"?"ar-MA":"fr-FR";u.rate=.95;
+    const vs=speechSynthesis.getVoices();
+    const v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang==="ar"?"ar":"fr"));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stepText(st){
+  const m=st.modifier||"",type=st.type||"";
+  const road=st.name?(lang==="ar"?` فـ${st.name}`:` sur ${st.name}`):"";
+  if(lang==="ar"){
+    if(type==="arrive")return "وصلتي للوجهة";
+    if(type==="depart")return "بدا وكمّل نيشان"+road;
+    if(type==="roundabout"||type==="rotary")return "دخل للرونبوان وتبّع الخرجة ديالك";
+    if(m.includes("uturn"))return "دور ورجع منين جيتي";
+    if(m.includes("sharp right"))return "دور بزاف على اليمين"+road;
+    if(m.includes("sharp left"))return "دور بزاف على اليسار"+road;
+    if(m.includes("slight right"))return "ميل شوية على اليمين"+road;
+    if(m.includes("slight left"))return "ميل شوية على اليسار"+road;
+    if(m.includes("right"))return "دور على اليمين"+road;
+    if(m.includes("left"))return "دور على اليسار"+road;
+    return "كمّل نيشان"+road;
+  }
+  if(type==="arrive")return "Vous êtes arrivé";
+  if(type==="depart")return "Partez et continuez tout droit"+road;
+  if(type==="roundabout"||type==="rotary")return "Prenez le rond-point et suivez votre sortie";
+  if(m.includes("uturn"))return "Faites demi-tour";
+  if(m.includes("sharp right"))return "Tournez fortement à droite"+road;
+  if(m.includes("sharp left"))return "Tournez fortement à gauche"+road;
+  if(m.includes("slight right"))return "Serrez légèrement à droite"+road;
+  if(m.includes("slight left"))return "Serrez légèrement à gauche"+road;
+  if(m.includes("right"))return "Tournez à droite"+road;
+  if(m.includes("left"))return "Tournez à gauche"+road;
+  return "Continuez tout droit"+road;
+}
+/* next maneuver ahead of current route position */
+function nextStep(prog){
+  if(!routeSteps.length||!prog)return null;
+  for(const st of routeSteps){
+    if(st.type==="depart")continue;
+    if(st.routeIndex>=prog.bestI){
+      const d=Math.max(0,(routeCum[st.routeIndex]||0)-(prog.along||0));
+      return {st,dist:d};
+    }
+  }
+  return null;
+}
+function voiceGuide(prog,dist){
+  const t=T[lang];
+  const ns=nextStep(prog);
+  if(ns&&dist>=60){
+    $("nextStep").textContent=ns.dist<60?t.nowTxt(stepText(ns.st))
+      :t.nextIn(fmtDist(ns.dist),stepText(ns.st));
+    if(voiceOn&&!offRoute){
+      const far=mode==="walk"?200:500,near=mode==="walk"?50:100;
+      const keyFar=routeFor+":"+ns.st.routeIndex+":far";
+      const keyNear=routeFor+":"+ns.st.routeIndex+":near";
+      if(ns.dist<=near&&!spokenSteps.has(keyNear)){
+        spokenSteps.add(keyNear);spokenSteps.add(keyFar);
+        speak(t.nowTxt(stepText(ns.st)));
+      }else if(ns.dist<=far&&ns.dist>near&&!spokenSteps.has(keyFar)){
+        spokenSteps.add(keyFar);
+        speak(t.nextIn(fmtDist(Math.round(ns.dist/50)*50),stepText(ns.st)));
+      }
+    }
+  }else if(dist<60){
+    $("nextStep").textContent=t.arrived;
+    if(voiceOn&&!arrivedSpoken){arrivedSpoken=true;speak(t.arrivedVoice)}
+  }else $("nextStep").textContent="";
+}
+/* off-route detection on each GPS fix: alert + voice + auto-reroute */
+function checkOffRoute(){
+  if(!pos||!dest||!routePts)return;
+  const prog=routeProgress();if(!prog)return;
+  const threshold=mode==="walk"?45:80;
+  if(prog.offDist>threshold&&prog.left>80){
+    offCount++;
+    if(offCount>=2&&!offRoute){
+      offRoute=true;
+      if(navigator.vibrate)navigator.vibrate([200,100,200]);
+      speak(T[lang].offRoute);
+      const now=Date.now();
+      if(now-lastRerouteAt>20000){
+        lastRerouteAt=now;
+        routeFor=null;lastRouteFrom=null;spokenSteps.clear();
+        scheduleRoute();
+      }
+    }
+  }else{
+    if(offRoute&&prog.offDist<=threshold){offRoute=false;speak(T[lang].backRoute)}
+    offCount=0;
+  }
+  updateRouteUI();
+}
 function updateRouteUI(){
   const t=T[lang];
   $("t-dest-label").textContent=t.destLabel;
@@ -597,10 +883,18 @@ function updateRouteUI(){
     b.querySelector("[data-mode-label]").textContent=t.modes[b.dataset.mode];
   });
   $("modeNote").textContent=t.modeNotes[mode];
+  $("voiceText").textContent=voiceOn?t.voiceOn:t.voice;
+  $("voiceBtn").classList.toggle("on",voiceOn);
+  $("voiceBtn").setAttribute("aria-pressed",String(voiceOn));
+  $("layerMapText").textContent=t.layerMap;
+  $("layerSatText").textContent=t.layerSat;
+  $("offRoute").hidden=!offRoute;
+  $("offRoute").textContent=t.offRoute;
   if(!dest){
     $("destName").textContent=t.noDest;
     $("routeDist").textContent="—";
     $("routeMeta").textContent="";
+    $("nextStep").textContent="";
     $("dirArrow").style.transform="rotate(0deg)";
     return;
   }
@@ -624,17 +918,18 @@ function updateRouteUI(){
     meta+=" · "+t.eta(t.dur(Math.floor(mins/60),mins%60),t.modes[mode]);
   }
   $("routeMeta").textContent=meta;
+  voiceGuide(prog,dist);
   drawStraight();
 }
 async function fetchRoute(){
   if(!pos||!dest)return;
   const key=mode+":"+dest.lat.toFixed(5)+","+dest.lon.toFixed(5);
-  if(!navigator.onLine){routePts=null;routeDur=null;routeDistTotal=null;updateRouteUI();return}
+  if(!navigator.onLine){routePts=null;routeDur=null;routeDistTotal=null;routeSteps=[];routeCum=[];updateRouteUI();return}
   if(routeFor===key&&lastRouteFrom&&hav(pos,lastRouteFrom)<60){updateRouteUI();return}
   if(routeAbort)routeAbort.abort();
   routeAbort=new AbortController();
   const from={lat:pos.lat,lon:pos.lon};
-  const coords=`${from.lon},${from.lat};${dest.lon},${dest.lat}?overview=full&geometries=geojson`;
+  const coords=`${from.lon},${from.lat};${dest.lon},${dest.lat}?overview=full&geometries=geojson&steps=true`;
   const urls=[`https://routing.openstreetmap.de/${MODES[mode].server}/route/v1/driving/${coords}`];
   if(MODES[mode].server==="routed-car")
     urls.push(`https://router.project-osrm.org/route/v1/driving/${coords}`);
@@ -651,16 +946,31 @@ async function fetchRoute(){
     if(!route)throw lastErr||new Error("no route");
     routePts=route.geometry.coordinates.map(c=>({lat:c[1],lon:c[0]}));
     routeDur=route.duration;routeDistTotal=route.distance;
+    routeCum=[0];
+    for(let i=1;i<routePts.length;i++)
+      routeCum.push(routeCum[i-1]+hav(routePts[i-1],routePts[i]));
+    routeSteps=[];
+    const legs=route.legs||[];
+    for(const leg of legs)for(const st of (leg.steps||[])){
+      const loc=st.maneuver&&st.maneuver.location;if(!loc)continue;
+      const pt={lat:loc[1],lon:loc[0]};
+      let bi=0,bd=1e18;
+      for(let i=0;i<routePts.length;i++){const d=hav(pt,routePts[i]);
+        if(d<bd){bd=d;bi=i}}
+      routeSteps.push({type:st.maneuver.type,modifier:st.maneuver.modifier||"",
+        name:st.name||"",routeIndex:bi});
+    }
     routeFor=key;lastRouteFrom=from;
     if(routeLine)map.removeLayer(routeLine);
     routeLine=L.polyline(routePts.map(p=>[p.lat,p.lon]),
       {color:MODES[mode].color,weight:6,opacity:.92}).addTo(map);
   }catch(err){
     if(err&&err.name==="AbortError")return;
-    routePts=null;routeDur=null;routeDistTotal=null;routeFor=null;
+    routePts=null;routeDur=null;routeDistTotal=null;routeFor=null;routeSteps=[];routeCum=[];
     if(routeLine){map.removeLayer(routeLine);routeLine=null}
   }
   updateRouteUI();
+  if(routePts)fetchRoutePois();
 }
 function scheduleRoute(){
   clearTimeout(routeTimer);
@@ -669,6 +979,9 @@ function scheduleRoute(){
 function setDest(d,fit){
   dest=d;
   routePts=null;routeDur=null;routeDistTotal=null;routeFor=null;lastRouteFrom=null;
+  routeSteps=[];routeCum=[];spokenSteps.clear();arrivedSpoken=false;
+  routePois=[];routePoiFor=null;alertedPois.clear();$("poiAlert").hidden=true;
+  offRoute=false;offCount=0;
   if(routeLine){map.removeLayer(routeLine);routeLine=null}
   if(dest)localStorage.setItem("atlasDest",JSON.stringify(dest));
   else localStorage.removeItem("atlasDest");
@@ -680,6 +993,8 @@ function setDest(d,fit){
     map.fitBounds([[pos.lat,pos.lon],[dest.lat,dest.lon]],{padding:[40,40]});
   else if(dest&&fit)map.setView([dest.lat,dest.lon],13);
   if(dest)scheduleRoute();
+  if(dest&&voiceOn&&pos)
+    speak(T[lang].voiceDest(dest[lang]||dest.ar,fmtDist(hav(pos,dest))));
 }
 function goPlace(i){
   const p=PLACES[i];if(!p)return;
@@ -699,9 +1014,17 @@ document.querySelectorAll(".mode-btn").forEach(b=>b.onclick=()=>{
   if(b.dataset.mode===mode)return;
   mode=b.dataset.mode;localStorage.setItem("atlasMode",mode);
   routePts=null;routeDur=null;routeDistTotal=null;routeFor=null;lastRouteFrom=null;
+  routeSteps=[];routeCum=[];spokenSteps.clear();offRoute=false;offCount=0;
+  routePois=[];routePoiFor=null;alertedPois.clear();
   if(routeLine){map.removeLayer(routeLine);routeLine=null}
   updateRouteUI();if(dest)scheduleRoute();
 });
+$("voiceBtn").onclick=()=>{
+  voiceOn=!voiceOn;localStorage.setItem("atlasVoice",voiceOn?"1":"0");
+  if(!voiceOn&&"speechSynthesis" in window)speechSynthesis.cancel();
+  updateRouteUI();
+  if(voiceOn)speak(dest?T[lang].voiceHello:T[lang].voiceNoDest);
+};
 $("followBtn").onclick=()=>{
   followMode=!followMode;updateRouteUI();
   if(followMode){if(pos)drawPos(true);locate()}
@@ -738,6 +1061,13 @@ function applyLang(){
   $("copyText").textContent=t.copy;
   $("installText").textContent=t.install;
   $("langBtn").textContent=t.langBtn;
+  $("t-poi").textContent=t.poi;
+  $("t-poi-sub").textContent=t.poiSub;
+  document.querySelectorAll("[data-poi-label]").forEach(el=>{
+    el.textContent=t.poiCats[el.dataset.poiLabel]});
+  $("t-rpoi").textContent=t.rpoi;
+  $("t-rpoi-sub").textContent=t.rpoiSub;
+  renderRoutePois();
   $("t-places").textContent=t.places;
   $("t-places-sub").textContent=t.placesSub;
   $("navMapText").textContent=t.navMap;
@@ -765,6 +1095,221 @@ $("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";
   localStorage.setItem("atlasLang",lang);applyLang()};
 $("placeSel").onchange=e=>{if(e.target.value!=="")goPlace(Number(e.target.value))};
 
+/* ---------- POI along the route + approach alerts ---------- */
+const RPOI_ICONS={cafe:"☕",mosque:"🕌",rest:"🌳",fuel:"⛽",shop:"🛒",pharmacy:"💊"};
+function poiCategory(tags){
+  if(tags.amenity==="cafe"||tags.amenity==="restaurant")return "cafe";
+  if(tags.amenity==="place_of_worship")return "mosque";
+  if(tags.amenity==="fuel")return "fuel";
+  if(tags.amenity==="pharmacy")return "pharmacy";
+  if(tags.highway==="rest_area"||tags.highway==="services"||tags.tourism==="picnic_site")return "rest";
+  if(tags.shop)return "shop";
+  return null;
+}
+async function fetchRoutePois(){
+  const t=T[lang],status=$("rpoiStatus");
+  if(!routePts||!dest){routePois=[];renderRoutePois();return}
+  const key=(routeFor||"")+"@"+(lastRouteFrom?lastRouteFrom.lat.toFixed(2)+","+lastRouteFrom.lon.toFixed(2):"");
+  if(routePoiFor===key&&routePois.length)return;
+  if(!navigator.onLine){status.textContent=t.poiOffline;return}
+  /* sample the route every ~4 km (max 14 points), search 800 m around */
+  const total=routeCum[routeCum.length-1]||0,pts=[];
+  const step=Math.max(2500,total/13);
+  let nextAt=0;
+  for(let i=0;i<routePts.length&&pts.length<14;i++){
+    if(routeCum[i]>=nextAt){pts.push(routePts[i]);nextAt=routeCum[i]+step}
+  }
+  if(pts[pts.length-1]!==routePts[routePts.length-1])pts.push(routePts[routePts.length-1]);
+  const around="around:800,"+pts.map(p=>p.lat.toFixed(5)+","+p.lon.toFixed(5)).join(",");
+  const q=`[out:json][timeout:25];(`
+    +`nwr["amenity"~"^(cafe|restaurant|fuel|pharmacy)$"](${around});`
+    +`nwr["amenity"="place_of_worship"]["religion"="muslim"](${around});`
+    +`nwr["highway"~"^(rest_area|services)$"](${around});`
+    +`nwr["tourism"="picnic_site"](${around});`
+    +`nwr["shop"~"^(supermarket|convenience)$"](${around});`
+    +`);out center tags 250;`;
+  status.textContent=t.rpoiLoading;
+  if(routePoiAbort)routePoiAbort.abort();
+  routePoiAbort=new AbortController();
+  const endpoints=["https://overpass-api.de/api/interpreter",
+                   "https://overpass.private.coffee/api/interpreter",
+                   "https://overpass.kumi.systems/api/interpreter"];
+  let data=null;
+  for(const ep of endpoints){
+    try{
+      const res=await fetch(ep,{method:"POST",signal:routePoiAbort.signal,
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:"data="+encodeURIComponent(q)});
+      if(!res.ok)throw new Error(res.status);
+      data=await res.json();break;
+    }catch(e){if(e&&e.name==="AbortError")return}
+  }
+  if(!data){status.textContent=t.rpoiErr;return}
+  const seen=new Set(),items=[];
+  for(const el of (data.elements||[])){
+    const lat=el.lat??(el.center&&el.center.lat);
+    const lon=el.lon??(el.center&&el.center.lon);
+    if(lat==null||lon==null)continue;
+    const tags=el.tags||{},cat=poiCategory(tags);
+    if(!cat)continue;
+    const k=cat+":"+lat.toFixed(4)+","+lon.toFixed(4);
+    if(seen.has(k))continue;seen.add(k);
+    /* nearest route segment: keep only POIs within 600 m of the route */
+    let bd=1e18,bi=0,bt=0;
+    for(let i=0;i<routePts.length-1;i++){
+      const r=segProj({lat,lon},routePts[i],routePts[i+1]);
+      if(r.d<bd){bd=r.d;bi=i;bt=r.t}
+    }
+    if(bd>600)continue;
+    const along=(routeCum[bi]||0)+bt*((routeCum[bi+1]||routeCum[bi]||0)-(routeCum[bi]||0));
+    items.push({lat,lon,cat,offDist:bd,along,
+      name:tags["name:"+lang]||tags.name||t.poiCatsAll[cat]});
+  }
+  items.sort((a,b)=>a.along-b.along);
+  routePois=items.slice(0,40);routePoiFor=key;
+  status.textContent=routePois.length?"":t.rpoiNone;
+  renderRoutePois();
+}
+function renderRoutePois(){
+  const t=T[lang],list=$("rpoiList");
+  $("rpoiToggleText").textContent=rpoiOn?t.rpoiOn:t.rpoiOff;
+  $("rpoiToggle").classList.toggle("on",rpoiOn);
+  $("rpoiToggle").setAttribute("aria-pressed",String(rpoiOn));
+  if(!dest||!routePts){
+    if(!$("rpoiStatus").textContent)$("rpoiStatus").textContent=t.rpoiNeedRoute;
+    list.innerHTML="";return;
+  }
+  const prog=routeProgress();
+  const curAlong=prog?(prog.along||0):0;
+  list.innerHTML=routePois.map((it,i)=>{
+    const ahead=it.along-curAlong;
+    const when=ahead<-100?t.rpoiPassed:t.rpoiIn(fmtDist(Math.max(0,ahead)));
+    return `<button class="poi-item" type="button" data-rpoi-i="${i}">
+      <span class="ic">${RPOI_ICONS[it.cat]}</span>
+      <span><b>${escHtml(it.name)}</b><span>${t.poiCatsAll[it.cat]} · ${when}</span></span>
+      <span class="go">${t.poiGo} ←</span></button>`;
+  }).join("");
+  routePois.forEach((it,i)=>{
+    const el=list.querySelector(`[data-rpoi-i="${i}"]`);
+    if(el)el.onclick=()=>{
+      setDest({lat:it.lat,lon:it.lon,ar:it.name,fr:it.name},true);
+      $("mapSection").scrollIntoView({behavior:"smooth",block:"start"});
+      if(!pos)locate();
+    };
+  });
+}
+/* approach alert: banner + voice + vibration, once per POI */
+function checkPoiAlerts(){
+  if(!rpoiOn||!pos||!routePts||!routePois.length)return;
+  const prog=routeProgress();if(!prog)return;
+  const curAlong=prog.along||0;
+  const warnAt=mode==="walk"?250:600;
+  for(const it of routePois){
+    const ahead=it.along-curAlong;
+    const key=it.cat+":"+it.lat.toFixed(4)+","+it.lon.toFixed(4);
+    if(ahead>0&&ahead<=warnAt&&!alertedPois.has(key)){
+      alertedPois.add(key);
+      const t=T[lang];
+      const msg=t.rpoiAhead(it.name,t.poiCatsAll[it.cat],
+        fmtDist(Math.round(ahead/50)*50));
+      $("poiAlert").textContent="🔔 "+msg;
+      $("poiAlert").hidden=false;
+      clearTimeout(checkPoiAlerts._t);
+      checkPoiAlerts._t=setTimeout(()=>{$("poiAlert").hidden=true},12000);
+      if(navigator.vibrate)navigator.vibrate(150);
+      speak(msg);
+      break;
+    }
+  }
+  renderRoutePois();
+}
+$("rpoiToggle").onclick=()=>{
+  rpoiOn=!rpoiOn;localStorage.setItem("atlasRpoi",rpoiOn?"1":"0");
+  if(!rpoiOn)$("poiAlert").hidden=true;
+  renderRoutePois();
+  if(rpoiOn&&routePts)fetchRoutePois();
+};
+/* ---------- Nearby POI (OSM Overpass: cafe / mosque / rest) ---------- */
+const POI_ICONS={cafe:"☕",mosque:"🕌",rest:"🌳"};
+function escHtml(x){return String(x).replace(/[&<>"']/g,c=>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function findPoi(cat){
+  const t=T[lang],status=$("poiStatus"),list=$("poiList");
+  if(!navigator.onLine){status.textContent=t.poiOffline;return}
+  const center=pos||{lat:map.getCenter?map.getCenter().lat:31.35,
+                     lon:map.getCenter?map.getCenter().lng:-7.85};
+  status.textContent=(pos?"":t.poiFromMap+" ")+t.poiLoading(t.poiCats[cat]);
+  list.innerHTML="";
+  poiMarkers.forEach(m=>map.removeLayer(m));poiMarkers=[];
+  const R=6000,la=center.lat.toFixed(5),lo=center.lon.toFixed(5);
+  const filters={
+    cafe:`["amenity"~"^(cafe|restaurant)$"]`,
+    mosque:`["amenity"="place_of_worship"]["religion"="muslim"]`,
+    rest:`["highway"~"^(rest_area|services)$"]`
+  };
+  let q;
+  if(cat==="rest")
+    q=`[out:json][timeout:25];(node${filters.rest}(around:${R},${la},${lo});`
+      +`way${filters.rest}(around:${R},${la},${lo});`
+      +`node["tourism"="picnic_site"](around:${R},${la},${lo});`
+      +`way["tourism"="picnic_site"](around:${R},${la},${lo}););out center tags 80;`;
+  else
+    q=`[out:json][timeout:25];(node${filters[cat]}(around:${R},${la},${lo});`
+      +`way${filters[cat]}(around:${R},${la},${lo}););out center tags 80;`;
+  if(poiAbort)poiAbort.abort();
+  poiAbort=new AbortController();
+  const endpoints=["https://overpass-api.de/api/interpreter",
+                   "https://overpass.private.coffee/api/interpreter",
+                   "https://overpass.kumi.systems/api/interpreter"];
+  let data=null;
+  for(const ep of endpoints){
+    try{
+      const res=await fetch(ep,{method:"POST",signal:poiAbort.signal,
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:"data="+encodeURIComponent(q)});
+      if(!res.ok)throw new Error(res.status);
+      data=await res.json();break;
+    }catch(e){if(e&&e.name==="AbortError")return}
+  }
+  if(!data){status.textContent=t.poiErr;return}
+  const seen=new Set(),items=[];
+  for(const el of (data.elements||[])){
+    const lat=el.lat??(el.center&&el.center.lat);
+    const lon=el.lon??(el.center&&el.center.lon);
+    if(lat==null||lon==null)continue;
+    const key=lat.toFixed(4)+","+lon.toFixed(4);
+    if(seen.has(key))continue;seen.add(key);
+    const tags=el.tags||{};
+    const name=tags["name:"+lang]||tags.name||t.poiCats[cat];
+    items.push({lat,lon,name,dist:hav(center,{lat,lon})});
+  }
+  items.sort((a,b)=>a.dist-b.dist);
+  const top=items.slice(0,12);
+  if(!top.length){status.textContent=t.poiNone(t.poiCats[cat]);return}
+  status.textContent="";
+  list.innerHTML=top.map((it,i)=>
+    `<button class="poi-item" type="button" data-poi-i="${i}">
+       <span class="ic">${POI_ICONS[cat]}</span>
+       <span><b>${escHtml(it.name)}</b><span>${fmtDist(it.dist)} · ${t.poiCats[cat]}</span></span>
+       <span class="go">${t.poiGo} ←</span>
+     </button>`).join("");
+  top.forEach((it,i)=>{
+    const mk=L.marker([it.lat,it.lon],{icon:L.divIcon({className:"poi-pin",
+      html:`<div>${POI_ICONS[cat]}</div>`,iconSize:[32,32],iconAnchor:[16,16]})}).addTo(map);
+    mk.bindPopup(escHtml(it.name)+" · "+fmtDist(it.dist));
+    poiMarkers.push(mk);
+    list.querySelector(`[data-poi-i="${i}"]`).onclick=()=>{
+      setDest({lat:it.lat,lon:it.lon,ar:it.name,fr:it.name},true);
+      $("mapSection").scrollIntoView({behavior:"smooth",block:"start"});
+      if(!pos)locate();
+    };
+  });
+  if(top.length&&pos)
+    map.fitBounds([[pos.lat,pos.lon],...top.slice(0,5).map(i=>[i.lat,i.lon])],
+      {padding:[40,40]});
+}
+document.querySelectorAll("[data-poi]").forEach(b=>
+  b.onclick=()=>findPoi(b.dataset.poi));
 function locate(){
   const t=T[lang];
   $("acc").textContent=t.waiting;
@@ -776,7 +1321,7 @@ function locate(){
     localStorage.setItem("atlasLastPos",JSON.stringify({...pos,saved:true}));
     $("t-mypos").textContent=T[lang].mypos;
     $("acc").textContent=T[lang].acc(pos.acc);
-    drawPos(false);updateRouteUI();scheduleRoute();
+    drawPos(false);updateRouteUI();checkOffRoute();checkPoiAlerts();scheduleRoute();
   },()=>{$("acc").textContent=T[lang].denied;watchId=null},
   {enableHighAccuracy:true,timeout:20000,maximumAge:5000});
 }
@@ -812,7 +1357,7 @@ $("installBtn").onclick=async()=>{
   deferredInstall=null;$("installBtn").hidden=true;
 };
 $("year").textContent=new Date().getFullYear();
-applyLang();drawPos(false);drawDest();updateRouteUI();
+applyLang();setMapLayer(mapLayerName);drawPos(false);drawDest();updateRouteUI();
 if(dest&&pos)scheduleRoute();
 setTimeout(()=>map.invalidateSize(),200);
 if("serviceWorker" in navigator){
