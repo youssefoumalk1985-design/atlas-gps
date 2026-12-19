@@ -19,8 +19,9 @@
   var API = "https://api.github.com/repos/" + REPO + "/releases/latest";
   var FALLBACK_URL =
     "https://github.com/" + REPO + "/releases/latest/download/atlas-gps.apk";
-  var CHECK_EVERY_MS = 6 * 60 * 60 * 1000; // GitHub API: 60 req/h unauthenticated
-  var DISMISS_MS = 24 * 60 * 60 * 1000;
+  // No result cache: always check fresh on every app open / return to
+  // foreground. (A 6h cache hid v1.2.0 from users who had opened the app
+  // shortly before the release was published.)
 
   var TEXT = {
     ar: {
@@ -62,7 +63,13 @@
     var ua = navigator.userAgent || "";
     var m = ua.match(/AtlasGPS\/(\d+\.\d+\.\d+)/);
     if (m) return m[1];
-    if (/; wv\)/.test(ua)) return "1.1.0"; // legacy APK without version marker
+    // Legacy APK (<=1.1.0) has no version marker. Detect Android WebView:
+    // "; wv)" is standard, but some devices omit it while keeping the
+    // "Version/x.y Chrome/... Mobile" WebView signature (plain Chrome
+    // for Android does not send "Version/").
+    if (/; wv\)/.test(ua) ||
+        (/Android/.test(ua) && /Version\/[\d.]+/.test(ua) &&
+         /Chrome\//.test(ua) && /Mobile/.test(ua))) return "1.1.0";
     return null; // browser / PWA: web content auto-updates, no banner
   }
 
@@ -77,10 +84,10 @@
   }
 
   function dismissed(tag) {
-    try {
-      var d = JSON.parse(localStorage.getItem("atlasUpdateDismissed") || "null");
-      return d && d.tag === tag && Date.now() - d.at < DISMISS_MS;
-    } catch (e) { return false; }
+    // Session-only dismissal: closing the banner hides it until the app is
+    // reopened, so an update can never be hidden for a whole day.
+    try { return sessionStorage.getItem("atlasUpdateDismissed") === tag; }
+    catch (e) { return false; }
   }
 
   function render() {
@@ -109,10 +116,8 @@
     var close = banner.querySelector("button.ub-close");
     close.title = t.close;
     close.onclick = function () {
-      try {
-        localStorage.setItem("atlasUpdateDismissed",
-          JSON.stringify({ tag: latest.tag, at: Date.now() }));
-      } catch (e) {}
+      try { sessionStorage.setItem("atlasUpdateDismissed", latest.tag); }
+      catch (e) {}
       render();
     };
   }
@@ -123,19 +128,17 @@
     render();
   }
 
+  var checking = false;
   function check() {
-    if (!navigator.onLine) return;
-    try {
-      var c = JSON.parse(localStorage.getItem("atlasUpdateCheck") || "null");
-      if (c && Date.now() - c.at < CHECK_EVERY_MS) {
-        applyResult(c.tag, c.url);
-        return;
-      }
-    } catch (e) {}
+    if (!navigator.onLine || checking) return;
+    checking = true;
+    // Drop any stale cached result from older versions of this script.
+    try { localStorage.removeItem("atlasUpdateCheck"); } catch (e) {}
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 8000);
     fetch(API, {
       headers: { "Accept": "application/vnd.github+json" },
+      cache: "no-store",
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -145,22 +148,26 @@
         return /\.apk$/i.test(a.name || "");
       })[0];
       var url = asset ? asset.browser_download_url : FALLBACK_URL;
-      try {
-        localStorage.setItem("atlasUpdateCheck",
-          JSON.stringify({ at: Date.now(), tag: rel.tag_name, url: url }));
-      } catch (e) {}
       applyResult(rel.tag_name, url);
     }).catch(function () {
-      // Offline / rate-limited / API down: stay silent, retry next launch.
-    }).then(function () { if (timer) clearTimeout(timer); });
+      // Offline / rate-limited / API down: stay silent, retry on next
+      // open / foreground / back-online (no cached result to go stale).
+    }).then(function () {
+      checking = false;
+      if (timer) clearTimeout(timer);
+    });
   }
 
   // Re-render in the right language when the user switches ar/fr.
   new MutationObserver(render).observe(document.documentElement,
     { attributes: true, attributeFilter: ["lang"] });
   window.addEventListener("online", check);
-  check();
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") check();
+  });
+  window.addEventListener("focus", check);
+  check(); // force a fresh check on every open
 
   // Exposed for tests.
-  window.AtlasUpdate = { isNewer: isNewer, nativeVersion: nativeVersion, current: current };
+  window.AtlasUpdate = { isNewer: isNewer, nativeVersion: nativeVersion, current: current, check: check };
 })();
