@@ -3,12 +3,13 @@
 // - OSM map tiles: runtime cache of tiles the user actually viewed.
 //   NOTE: OpenStreetMap tile policy forbids bulk/offline downloading of
 //   tiles, so we only cache viewed tiles, capped, and never prefetch areas.
-const SHELL = "atlas-shell-v3";
+const SHELL = "atlas-shell-v4";
 const TILES = "atlas-tiles-v1";
 const MAX_TILES = 600;
 const SHELL_URLS = [
   "./",
   "./index.html",
+  "./landing.html",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",

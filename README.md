@@ -32,6 +32,12 @@ hors ligne, installable depuis le navigateur sans Play Store.
 > de tuiles. L'app ne met en cache que les tuiles consultées (max 600).
 > Évolution prévue : packs régionaux PMTiles + MapLibre.
 
+## صفحة التحميل / Page de téléchargement
+
+`landing.html` — صفحة تعريف وتحميل احترافية (hero، مميزات، شرح التثبيت
+في أندرويد وآيفون) بالعربية والفرنسية:
+https://atlas-gps.pages.dev/landing.html
+
 ## التشغيل محلياً / Lancer en local
 
 ```bash
