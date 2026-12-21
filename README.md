@@ -128,6 +128,7 @@ Hotels Marrakech: كل push على `main` كينشر تلقائياً.
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://wa.me/212669731146)
 [![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white)](https://www.facebook.com/share/1JDUCKpXop/)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/hotelsmarrakech)
+[![Patreon](https://img.shields.io/badge/Patreon-FF424D?style=flat-square&logo=patreon&logoColor=white)](https://www.patreon.com/c/HotelsMarrakech)
 [![Hotels Marrakech](https://img.shields.io/badge/🏨_Hotels_Marrakech-Live-D4A017?style=flat-square)](https://hotels-marrakech.pages.dev)
 
 الخريطة © OpenStreetMap contributors · صور الأقمار © Esri World Imagery
