@@ -454,9 +454,9 @@ footer a{color:var(--accent);font-weight:850}
   <a href="https://wa.me/212669731146" target="_blank" rel="noopener">واتساب</a> ·
   <a href="https://www.facebook.com/share/1JDUCKpXop/" target="_blank" rel="noopener">Facebook</a> ·
   <a href="https://github.com/youssefoumalk1985-design" target="_blank" rel="noopener">GitHub</a> ·
-  <a href="https://ko-fi.com/hotelsmarrakech" target="_blank" rel="noopener">❤️ ادعم المشروع</a> ·
-  <a href="https://www.patreon.com/c/HotelsMarrakech" target="_blank" rel="noopener">❤️ ادعم على Patreon</a> ·
-  <a href="https://hotels-marrakech.pages.dev" target="_blank" rel="noopener">🏨 موقع فنادق مراكش</a><br>
+  <a id="t-support-kofi" href="https://ko-fi.com/hotelsmarrakech" target="_blank" rel="noopener">❤️ ادعم المشروع</a> ·
+  <a id="t-support-patreon" href="https://www.patreon.com/c/HotelsMarrakech" target="_blank" rel="noopener">❤️ ادعم على Patreon</a> ·
+  <a id="t-hotels-site" href="https://hotels-marrakech.pages.dev" target="_blank" rel="noopener">🏨 موقع فنادق مراكش</a><br>
   <small>صورة الخلفية: الكتبية والأطلس — Paul Macallan (Unsplash)</small>
 <br><small>الخصوصية: كنستعملو Google Analytics (كوكيز) لحساب الزيارات بإحصائيات مجهولة. موقعك GPS كيبقى في تلفونك وما كيتصيفطش لينا. · Confidentialité : Google Analytics (cookies) pour des statistiques anonymes ; votre position GPS reste sur votre téléphone et ne nous est pas envoyée.</small>
 </footer>
@@ -486,18 +486,18 @@ footer a{color:var(--accent);font-weight:850}
 <script>
 "use strict";
 const PLACES=[
- {ar:"مراكش",fr:"Marrakech",lat:31.6295,lon:-7.9811},
- {ar:"آيت أورير",fr:"Aït Ourir",lat:31.5650,lon:-7.6660},
- {ar:"أوريكا (ستي فاطمة)",fr:"Ourika (Setti Fatma)",lat:31.2270,lon:-7.6710},
- {ar:"إمليل",fr:"Imlil",lat:31.1350,lon:-7.9190},
- {ar:"جبل توبقال",fr:"Mont Toubkal",lat:31.0595,lon:-7.9160},
- {ar:"أوكايمدن",fr:"Oukaïmeden",lat:31.2040,lon:-7.8550},
- {ar:"أسني",fr:"Asni",lat:31.2470,lon:-7.9830},
- {ar:"أمزميز",fr:"Amizmiz",lat:31.2130,lon:-8.2510},
- {ar:"آيت بن حدو",fr:"Aït Benhaddou",lat:31.0470,lon:-7.1319},
- {ar:"ورزازات",fr:"Ouarzazate",lat:30.9335,lon:-6.9370},
- {ar:"دمنات",fr:"Demnate",lat:31.7330,lon:-7.0000},
- {ar:"أوزود",fr:"Ouzoud",lat:32.0140,lon:-6.7190}
+ {ar:"مراكش",fr:"Marrakech",en:"Marrakech",lat:31.6295,lon:-7.9811},
+ {ar:"آيت أورير",fr:"Aït Ourir",en:"Aït Ourir",lat:31.5650,lon:-7.6660},
+ {ar:"أوريكا (ستي فاطمة)",fr:"Ourika (Setti Fatma)",en:"Ourika (Setti Fatma)",lat:31.2270,lon:-7.6710},
+ {ar:"إمليل",fr:"Imlil",en:"Imlil",lat:31.1350,lon:-7.9190},
+ {ar:"جبل توبقال",fr:"Mont Toubkal",en:"Mount Toubkal",lat:31.0595,lon:-7.9160},
+ {ar:"أوكايمدن",fr:"Oukaïmeden",en:"Oukaïmeden",lat:31.2040,lon:-7.8550},
+ {ar:"أسني",fr:"Asni",en:"Asni",lat:31.2470,lon:-7.9830},
+ {ar:"أمزميز",fr:"Amizmiz",en:"Amizmiz",lat:31.2130,lon:-8.2510},
+ {ar:"آيت بن حدو",fr:"Aït Benhaddou",en:"Aït Benhaddou",lat:31.0470,lon:-7.1319},
+ {ar:"ورزازات",fr:"Ouarzazate",en:"Ouarzazate",lat:30.9335,lon:-6.9370},
+ {ar:"دمنات",fr:"Demnate",en:"Demnate",lat:31.7330,lon:-7.0000},
+ {ar:"أوزود",fr:"Ouzoud",en:"Ouzoud",lat:32.0140,lon:-6.7190}
 ];
 const T={
  ar:{dir:"rtl",langBtn:"Français",title:"GPS الأطلس",subtitle:"خريطة الأطلس المغربي — بالإنترنت وبلا إنترنت",
@@ -565,8 +565,9 @@ const T={
   shareText:(lat,lon)=>`أنا هنا\nالإحداثيات: ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,
   offline:"<b>بلا إنترنت:</b> افتح الخريطة وانت متصل وحرّكها على المنطقة اللي غادي ليها (قرّب وبعّد) باش تتخزن في تلفونك، ومن بعد غادي تخدم بلا إنترنت في نفس المنطقة. موقع GPS كيخدم بلا إنترنت، ولكن مشاركة واتساب خاصها التغطية.",
   ad:"مساحة إعلانية — الإعلانات غادي تزيد من بعد (AdSense)",
+  supportKofi:"❤️ ادعم المشروع",supportPatreon:"❤️ ادعم على Patreon",hotelsSite:"🏨 موقع فنادق مراكش",
   credit:'الخريطة © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
- fr:{dir:"ltr",langBtn:"العربية",title:"Atlas GPS",subtitle:"Carte de l'Atlas marocain — en ligne et hors ligne",
+ fr:{dir:"ltr",langBtn:"English",title:"Atlas GPS",subtitle:"Carte de l'Atlas marocain — en ligne et hors ligne",
   statPlaces:"villages & lieux",statGps:"hors ligne",statFree:"gratuit",
   guideTitle:"Comment fonctionne l'app ?",
   guideSub:"Six étapes simples — suivez-les dans l'ordre pour arriver à destination :",
@@ -631,10 +632,80 @@ const T={
   shareText:(lat,lon)=>`Je suis ici\nCoordonnées : ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,
   offline:"<b>Hors ligne :</b> ouvrez la carte avec internet et déplacez-la sur la zone de votre sortie (zoomez) pour la mettre en cache, elle marchera ensuite sans internet dans cette zone. Le GPS fonctionne hors ligne, mais le partage WhatsApp exige du réseau.",
   ad:"Espace publicitaire — annonces à venir (AdSense)",
-  credit:'Carte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}
+  supportKofi:"❤️ Soutenir le projet",supportPatreon:"❤️ Soutenir sur Patreon",hotelsSite:"🏨 Site Hotels Marrakech",
+  credit:'Carte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
+ en:{dir:"ltr",langBtn:"العربية",title:"Atlas GPS",subtitle:"Map of the Moroccan Atlas — online and offline",
+  statPlaces:"villages & places",statGps:"offline",statFree:"free",
+  guideTitle:"How does the app work?",
+  guideSub:"Six easy steps — follow them in order and you will reach your destination:",
+  guideSteps:[
+   ["Find your position","Tap the big green “Locate me” button, allow GPS permission, and your position appears on the map."],
+   ["Choose your destination","Pick a village below, or tap anywhere on the map to make it your destination."],
+   ["Choose transport","Walking, car, bike, taxi or bus — the route and time adapt to your choice."],
+   ["Follow the route","The green line is the route, the arrow shows the direction, and turn on “Voice” for spoken directions and off-route alerts."],
+   ["Offline","Before you leave, move the map over your area while online so it is saved. GPS works without coverage."],
+   ["Share your position","Tap “Share on WhatsApp” to send your position to family or friends (coverage needed)."]],
+  mypos:"My position now",locate:"Locate me",share:"Share on WhatsApp",copy:"Copy coordinates",copied:"Copied",
+  install:"Install the app on your phone",online:"Online",offlineNet:"Offline",
+  acc:a=>`Accuracy: ±${Math.round(a)} m`,waiting:"Finding your position… allow location permission",
+  denied:"We could not find your position. Turn on GPS and allow the browser to use location.",
+  last:"Last saved position",noPos:"Locate yourself first",choose:"— Choose a village / place in the Atlas —",
+  places:"Atlas villages & places",placesSub:"Tap a place to make it your destination and follow the route to it",
+  navMap:"Map",navLocate:"My position",navPlaces:"Places",navShare:"Share",
+  destLabel:"Destination",noDest:"No destination chosen",follow:"Follow me on the map",following:"Following you…",
+  clearDest:"Clear destination",customDest:"Place you picked on the map",
+  routeHint:"Pick a village below, or tap anywhere on the map to make it your destination. The arrow shows the direction and the distance shrinks as you go.",
+  needGps:"Tap “Locate me” to start tracking",
+  modes:{walk:"Walking",car:"Car",bike:"Bike",taxi:"Taxi",bus:"Bus"},
+  modeNotes:{walk:"Walking route and mountain trails. Careful: some trails are hard or poorly mapped.",
+   car:"Car route via paved roads and tracks cars can use.",
+   bike:"Bike route via roads and tracks suitable for bicycles.",
+   taxi:"The taxi follows the car route. Agree the price before you get in; grand taxis usually leave from the station.",
+   bus:"This is an approximate bus route by road. Bus times and stops are not included — check them at the bus station before travelling."},
+  routeBy:m=>`${m} route (online)`,
+  routeOffline:"Straight line — offline",routeLoading:"Calculating route…",
+  arrived:"You have arrived",eta:(d,m)=>`about ${d} (${m})`,
+  dur:(h,m)=>h?`${h} h${m?` ${m} min`:""}`:`${m} min`,
+  dirs:["north","north-east","east","south-east","south","south-west","west","north-west"],
+  toward:d=>`Direction: ${d}`,
+  layerMap:"Map",layerSat:"Satellite",
+  voice:"Voice",voiceOn:"Voice on",voiceOff:"Voice off",
+  voiceHello:"Voice guidance on. I will guide you along the route.",
+  voiceNoDest:"Voice guidance on. Choose a destination to start.",
+  voiceDest:(name,dist)=>`Destination ${name}. Distance about ${dist}. Follow the route.`,
+  nextIn:(dist,txt)=>`In ${dist}: ${txt}`,
+  nowTxt:txt=>`Now: ${txt}`,
+  offRoute:"Careful! You left the route. I am calculating a new route for you.",
+  backRoute:"You are back on the route. Keep going.",
+  arrivedVoice:"You have arrived at your destination. Enjoy.",
+  poi:"Places near you",poiSub:"Café, mosque or rest place near your position — tap to make it your destination",
+  poiCats:{cafe:"café",mosque:"mosque",rest:"rest place"},
+  poiLoading:c=>`Looking for a ${c} nearby…`,
+  poiNone:c=>`No ${c} found nearby on the map. Try another place or get closer to a town.`,
+  poiErr:"We could not search right now. Check your internet and try again.",
+  poiOffline:"Searching for nearby places needs internet.",
+  poiFromMap:"Searching around the map centre — locate yourself to search right around you.",
+  poiGo:"Go there",
+  poiCatsAll:{cafe:"café",mosque:"mosque",rest:"rest place",fuel:"fuel",shop:"shop",pharmacy:"pharmacy"},
+  rpoi:"Places on the route",
+  rpoiSub:"Cafés, mosques, rest places, fuel, shops and pharmacies on your route — we alert you before you reach them",
+  rpoiOn:"Place alerts on",rpoiOff:"Place alerts off",
+  rpoiNeedRoute:"Choose a destination first to see places on your route.",
+  rpoiLoading:"Looking for places on the route…",
+  rpoiNone:"No known place found on this route in the map.",
+  rpoiErr:"We could not search route places right now (internet or busy server).",
+  rpoiAhead:(name,cat,dist)=>`Nearby: ${name} (${cat}) in ${dist}`,
+  rpoiIn:(dist)=>`in ${dist}`,rpoiPassed:"already passed",
+  shareText:(lat,lon)=>`I am here\nCoordinates: ${lat}, ${lon}\nhttps://www.google.com/maps?q=${lat},${lon}`,
+  offline:"<b>Offline:</b> open the map while online and move it over the area you are going to (zoom in and out) so it is saved on your phone, then it works offline in that area. GPS position works offline, but WhatsApp sharing needs coverage.",
+  ad:"Ad space — ads coming later (AdSense)",
+  supportKofi:"❤️ Support the project",supportPatreon:"❤️ Support on Patreon",hotelsSite:"🏨 Hotels Marrakech site",
+  credit:'Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}
+
 };
 const $=id=>document.getElementById(id);
 let lang=localStorage.getItem("atlasLang")||"ar";
+if(!T[lang])lang="ar";
 let pos=null;
 try{pos=JSON.parse(localStorage.getItem("atlasLastPos")||"null")}catch(e){}
 let dest=null;            /* {lat,lon,ar,fr,placeIndex?} */
@@ -763,7 +834,7 @@ function drawDest(){
   destMarker=L.marker([dest.lat,dest.lon],{icon:L.divIcon({
     className:"dest-pin",html:"<div><span>★</span></div>",
     iconSize:[34,34],iconAnchor:[17,32]})}).addTo(map);
-  destMarker.bindPopup(dest[lang]||dest.ar||"");
+  destMarker.bindPopup(dest[lang]||dest.fr||dest.ar||"");
 }
 function drawStraight(){
   if(straightLine){map.removeLayer(straightLine);straightLine=null}
@@ -771,22 +842,22 @@ function drawStraight(){
     straightLine=L.polyline([[pos.lat,pos.lon],[dest.lat,dest.lon]],
       {color:"#f59e0b",weight:4,dashArray:"8 10",opacity:.95}).addTo(map);
 }
-/* ---------- Voice guidance (Darija / French) ---------- */
+/* ---------- Voice guidance (Darija / French / English) ---------- */
 function speak(text){
   if(!voiceOn||!("speechSynthesis" in window))return;
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
-    u.lang=lang==="ar"?"ar-MA":"fr-FR";u.rate=.95;
+    u.lang=lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":"en-US";u.rate=.95;
     const vs=speechSynthesis.getVoices();
-    const v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang==="ar"?"ar":"fr"));
+    const v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang));
     if(v)u.voice=v;
     speechSynthesis.speak(u);
   }catch(e){}
 }
 function stepText(st){
   const m=st.modifier||"",type=st.type||"";
-  const road=st.name?(lang==="ar"?` فـ${st.name}`:` sur ${st.name}`):"";
+  const road=st.name?(lang==="ar"?` فـ${st.name}`:lang==="fr"?` sur ${st.name}`:` on ${st.name}`):"";
   if(lang==="ar"){
     if(type==="arrive")return "وصلتي للوجهة";
     if(type==="depart")return "بدا وكمّل نيشان"+road;
@@ -799,6 +870,19 @@ function stepText(st){
     if(m.includes("right"))return "دور على اليمين"+road;
     if(m.includes("left"))return "دور على اليسار"+road;
     return "كمّل نيشان"+road;
+  }
+  if(lang==="en"){
+    if(type==="arrive")return "You have arrived";
+    if(type==="depart")return "Start and continue straight"+road;
+    if(type==="roundabout"||type==="rotary")return "Enter the roundabout and follow your exit";
+    if(m.includes("uturn"))return "Make a U-turn";
+    if(m.includes("sharp right"))return "Turn sharply right"+road;
+    if(m.includes("sharp left"))return "Turn sharply left"+road;
+    if(m.includes("slight right"))return "Keep slightly right"+road;
+    if(m.includes("slight left"))return "Keep slightly left"+road;
+    if(m.includes("right"))return "Turn right"+road;
+    if(m.includes("left"))return "Turn left"+road;
+    return "Continue straight"+road;
   }
   if(type==="arrive")return "Vous êtes arrivé";
   if(type==="depart")return "Partez et continuez tout droit"+road;
@@ -900,7 +984,7 @@ function updateRouteUI(){
     $("dirArrow").style.transform="rotate(0deg)";
     return;
   }
-  $("destName").textContent=dest[lang]||dest.ar||t.customDest;
+  $("destName").textContent=dest[lang]||dest.fr||dest.ar||t.customDest;
   if(!pos){
     $("routeDist").textContent="—";
     $("routeMeta").textContent=t.needGps;
@@ -996,7 +1080,7 @@ function setDest(d,fit){
   else if(dest&&fit)map.setView([dest.lat,dest.lon],13);
   if(dest)scheduleRoute();
   if(dest&&voiceOn&&pos)
-    speak(T[lang].voiceDest(dest[lang]||dest.ar,fmtDist(hav(pos,dest))));
+    speak(T[lang].voiceDest(dest[lang]||dest.fr||dest.ar,fmtDist(hav(pos,dest))));
 }
 function goPlace(i){
   const p=PLACES[i];if(!p)return;
@@ -1079,6 +1163,9 @@ function applyLang(){
   $("t-offline").innerHTML=t.offline;
   $("t-ad").textContent=t.ad;
   $("t-credit").innerHTML=t.credit;
+  $("t-support-kofi").textContent=t.supportKofi;
+  $("t-support-patreon").textContent=t.supportPatreon;
+  $("t-hotels-site").textContent=t.hotelsSite;
   $("placeSel").innerHTML=`<option value="">${t.choose}</option>`+
     PLACES.map((p,i)=>`<option value="${i}">${p[lang]}</option>`).join("");
   if(dest&&dest.placeIndex!=null)$("placeSel").value=String(dest.placeIndex);
@@ -1093,7 +1180,7 @@ function netBadge(){
   $("netText").textContent=navigator.onLine?t.online:t.offlineNet;
   $("net").classList.toggle("off",!navigator.onLine);
 }
-$("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";
+$("langBtn").onclick=()=>{lang=lang==="ar"?"fr":lang==="fr"?"en":"ar";
   localStorage.setItem("atlasLang",lang);applyLang()};
 $("placeSel").onchange=e=>{if(e.target.value!=="")goPlace(Number(e.target.value))};
 
