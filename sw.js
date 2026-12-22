@@ -3,7 +3,7 @@
 // - OSM + Esri satellite tiles: runtime cache of tiles the user actually viewed.
 //   NOTE: OpenStreetMap tile policy forbids bulk/offline downloading of
 //   tiles, so we only cache viewed tiles, capped, and never prefetch areas.
-const SHELL = "atlas-shell-v14";
+const SHELL = "atlas-shell-v15";
 const TILES = "atlas-tiles-v1";
 const MAX_TILES = 600;
 const SHELL_URLS = [
@@ -47,7 +47,7 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
 
   // Map tiles: cache-first, store viewed tiles for offline use.
-  if (url.hostname === "tile.openstreetmap.org" || url.hostname === "server.arcgisonline.com") {
+  if (url.hostname === "tile.openstreetmap.org" || url.hostname === "server.arcgisonline.com" || url.hostname.endsWith(".basemaps.cartocdn.com")) {
     e.respondWith(
       caches.open(TILES).then(async (cache) => {
         const hit = await cache.match(e.request);
