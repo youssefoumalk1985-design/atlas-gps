@@ -201,7 +201,7 @@ select{width:100%;font:inherit;font-weight:750;padding:14px 16px;border-radius:1
   background:linear-gradient(145deg,#14532d,#22c55e);color:#fff}
 .place .pin svg{width:20px;height:20px}
 .place b{display:block;font-size:18px;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.place span{display:block;margin-top:3px;font-size:12px;color:var(--muted);font-weight:700;direction:ltr;text-align:start;
+.offline-btn{margin-top:10px;background:#fff;color:#0e4a2c;border:0;border-radius:999px;padding:8px 12px;font-weight:900}.offline-ok{display:block;margin-top:8px;color:#b7f7c8;font-weight:900}.place span{display:block;margin-top:3px;font-size:12px;color:var(--muted);font-weight:700;direction:ltr;text-align:start;
   font-variant-numeric:tabular-nums}
 .place.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,224,111,.25)}
 
@@ -1171,15 +1171,26 @@ function renderPlaceMarkers(){
     placeMarkers.push(mk);
   });
 }
+function offlineInfo(i){try{return JSON.parse(localStorage.getItem("atlasOffline:"+i)||"null")}catch(e){return null}}
+function tileXY(lat,lon,z){const n=2**z,x=Math.floor((lon+180)/360*n),r=lat*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);return[x,y]}
+async function downloadOffline(i,btn){
+ const p=PLACES[i],urls=[];
+ for(const z of[10,11,12,13,14]){const[cx,cy]=tileXY(p.lat,p.lon,z),r=z<12?1:2;for(let x=cx-r;x<=cx+r;x++)for(let y=cy-r;y<=cy+r;y++)urls.push(`https://tile.openstreetmap.org/${z}/${x}/${y}.png`)}
+ let done=0,ok=0;btn.disabled=true;
+ for(const u of urls){try{await fetch(u,{mode:"no-cors"});ok++}catch(e){}done++;btn.textContent=`⏳ ${Math.round(done/urls.length*100)}%`}
+ if(ok>urls.length*.7){localStorage.setItem("atlasOffline:"+i,JSON.stringify({at:new Date().toISOString(),tiles:ok}));renderPlaces()}
+ else{btn.disabled=false;btn.textContent="⚠️ عاود جرّب بالإنترنت"}
+}
 function renderPlaces(){
   renderPlaceMarkers();
-  $("placeCards").innerHTML=PLACES.map((p,i)=>
-    `<button class="place" type="button" data-i="${i}" style="${p.img?`background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)),url(${p.img})`:''}">
+  $("placeCards").innerHTML=PLACES.map((p,i)=>{const off=offlineInfo(i);return
+    `<div class="place" role="button" tabindex="0" data-i="${i}" style="${p.img?`background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)),url(${p.img})`:''}">
        <span class="pin">${PIN}</span><b>${p[lang]}</b>
        <span>${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</span>
-     </button>`).join("");
-  document.querySelectorAll(".place").forEach(el=>
-    el.onclick=()=>goPlace(Number(el.dataset.i)));
+       ${off?`<span class="offline-ok">✅ محمّلة بلا إنترنت • ${new Date(off.at).toLocaleDateString()}</span>`:`<button class="offline-btn" type="button" data-off="${i}">⬇️ حمّل بلا إنترنت</button>`}
+     </div>`}).join("");
+  document.querySelectorAll(".place").forEach(el=>el.onclick=()=>goPlace(Number(el.dataset.i)));
+  document.querySelectorAll("[data-off]").forEach(b=>b.onclick=e=>{e.stopPropagation();downloadOffline(Number(b.dataset.off),b)});
 }
 function applyLang(){
   const t=T[lang];
