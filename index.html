@@ -146,6 +146,8 @@ html[data-theme="light"] .poi-alert{background:linear-gradient(145deg,#fff7d6,#f
 .rpoi-toggle.on{background:linear-gradient(145deg,#e8c15a,#c9971f);color:#2a1d00;border-color:transparent}
 .rpoi-toggle svg{width:21px;height:21px}
 .poi-pin{background:transparent;border:0}
+.place-label{background:rgba(6,40,24,.88);color:#fff;border:0;border-radius:999px;padding:2px 8px;font-weight:850;font-size:11px;box-shadow:none}
+.place-label:before{display:none}
 .poi-pin div{width:32px;height:32px;border-radius:50%;background:#0e4a2c;border:3px solid #fff;
   box-shadow:0 8px 18px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font-size:15px}
 #map{height:46vh;min-height:320px;background:#dbe7dc;z-index:0}
@@ -1158,7 +1160,18 @@ addEventListener("online",()=>{netBadge();scheduleRoute()});
 addEventListener("offline",()=>{netBadge();routePts=null;
   if(routeLine){map.removeLayer(routeLine);routeLine=null}updateRouteUI()});
 const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8" fill="currentColor" stroke="none"/></svg>';
+let placeMarkers=[];
+function renderPlaceMarkers(){
+  placeMarkers.forEach(m=>map.removeLayer(m));placeMarkers=[];
+  PLACES.forEach((pl,i)=>{
+    const mk=L.marker([pl.lat,pl.lon],{icon:L.divIcon({className:"poi-pin",html:"<div>📍</div>",iconSize:[32,32],iconAnchor:[16,16]})}).addTo(map);
+    mk.bindPopup(pl[lang]||pl.ar);mk.bindTooltip(pl[lang]||pl.ar,{permanent:true,direction:"top",offset:[0,-14],className:"place-label"});
+    mk.on("click",()=>goPlace(i));
+    placeMarkers.push(mk);
+  });
+}
 function renderPlaces(){
+  renderPlaceMarkers();
   $("placeCards").innerHTML=PLACES.map((p,i)=>
     `<button class="place" type="button" data-i="${i}">
        <span class="pin">${PIN}</span><b>${p[lang]}</b>
