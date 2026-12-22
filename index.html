@@ -415,6 +415,9 @@ footer a{color:var(--accent);font-weight:850}
       <button class="poi-btn" type="button" data-poi="rest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7M12 14c-3 0-6-2.2-6-6 3.5 0 6 2 6 6Zm0 0c0-4 2.5-6 6-6 0 3.8-3 6-6 6Z"/><path d="M5 21h14"/></svg>
         <span data-poi-label="rest">استراحة</span></button>
+      <button class="poi-btn" type="button" data-poi="food"><span>🍽️</span><span data-poi-label="food">الأكل</span></button>
+      <button class="poi-btn" type="button" data-poi="water"><span>💧</span><span data-poi-label="water">عين ماء</span></button>
+      <button class="poi-btn" type="button" data-poi="park"><span>🏞️</span><span data-poi-label="park">منتزه</span></button>
     </div>
     <div class="poi-status" id="poiStatus" aria-live="polite"></div>
     <div class="poi-list" id="poiList"></div>
@@ -515,6 +518,13 @@ const PLACES=[
  {ar:"ورزازات",fr:"Ouarzazate",en:"Ouarzazate",lat:30.9335,lon:-6.9370},
  {ar:"دمنات",fr:"Demnate",en:"Demnate",lat:31.7330,lon:-7.0000},
  {ar:"أوزود",fr:"Ouzoud",en:"Ouzoud",lat:32.0140,lon:-6.7190},
+ {ar:"أكافاي",fr:"Agafay",en:"Agafay",lat:31.4167,lon:-8.1833},
+ {ar:"لالة تاكركوست",fr:"Lalla Takerkoust",en:"Lalla Takerkoust",lat:31.3500,lon:-8.1333},
+ {ar:"تحناوت",fr:"Tahanaout",en:"Tahanaout",lat:31.3667,lon:-7.9500},
+ {ar:"مولاي إبراهيم",fr:"Moulay Brahim",en:"Moulay Brahim",lat:31.2667,lon:-7.9833},
+ {ar:"تيزي نتيشكا",fr:"Tizi n'Tichka",en:"Tizi n'Tichka",lat:31.2833,lon:-7.3833},
+ {ar:"تلويت",fr:"Telouet",en:"Telouet",lat:31.2833,lon:-7.2333},
+ {ar:"هضبة كيك",fr:"Plateau du Kik",en:"Kik Plateau",lat:31.2167,lon:-7.9833},
  {ar:"مركز الاستقبال الحارتي (جليز)",fr:"Centre d’accueil Harti (Guéliz)",en:"Harti Reception Centre (Guéliz)",lat:31.6340,lon:-8.0080}
 ];
 const T={
@@ -563,14 +573,14 @@ const T={
   backRoute:"رجعتي للطريق. كمّل.",
   arrivedVoice:"وصلتي للوجهة. بالصحة والهنا.",
   poi:"بلايص قراب ليك",poiSub:"مقهى، مسجد ولا بلاصة استراحة قراب من موقعك — اضغط باش تولي وجهتك",
-  poiCats:{cafe:"مقهى",mosque:"مسجد",rest:"بلاصة استراحة"},
+  poiCats:{cafe:"مقهى",mosque:"مسجد",rest:"بلاصة استراحة",food:"الأكل",water:"عين ماء",park:"منتزه"},
   poiLoading:c=>`كنقلب على ${c} قراب…`,
   poiNone:c=>`ما لقينا حتى ${c} قريب في الخريطة. جرّب بلاصة أخرى ولا قرّب من مدينة.`,
   poiErr:"ما قدرناش نقلبو دابا. تأكد من الإنترنت وعاود جرّب.",
   poiOffline:"القلب على البلايص القراب خاصو الإنترنت.",
   poiFromMap:"كنقلبو حدا وسط الخريطة — حدد موقعك باش نقلبو حداك نيشان.",
   poiGo:"امشي ليه",
-  poiCatsAll:{cafe:"مقهى",mosque:"مسجد",rest:"استراحة",fuel:"بنزين",shop:"حانوت",pharmacy:"صيدلية"},
+  poiCatsAll:{cafe:"مقهى",mosque:"مسجد",rest:"استراحة",fuel:"بنزين",shop:"حانوت",pharmacy:"صيدلية",food:"الأكل",water:"عين ماء",park:"منتزه"},
   rpoi:"بلايص في الطريق",
   rpoiSub:"مقاهي ومساجد واستراحات وبنزين وحوانيت وصيدليات على طريقك — كننبهوك قبل ما توصل ليهم",
   rpoiOn:"تنبيهات البلايص خدامة",rpoiOff:"تنبيهات البلايص ساكتة",
@@ -630,14 +640,14 @@ const T={
   backRoute:"Vous êtes revenu sur l'itinéraire. Continuez.",
   arrivedVoice:"Vous êtes arrivé à destination. Bon voyage.",
   poi:"Lieux à proximité",poiSub:"Café, mosquée ou aire de repos près de vous — touchez pour en faire votre destination",
-  poiCats:{cafe:"café",mosque:"mosquée",rest:"aire de repos"},
+  poiCats:{cafe:"café",mosque:"mosquée",rest:"aire de repos",food:"restauration",water:"source d’eau",park:"parc"},
   poiLoading:c=>`Recherche de ${c} à proximité…`,
   poiNone:c=>`Aucun ${c} trouvé à proximité sur la carte. Essayez ailleurs ou près d'une ville.`,
   poiErr:"Recherche impossible pour le moment. Vérifiez internet et réessayez.",
   poiOffline:"La recherche de lieux à proximité exige internet.",
   poiFromMap:"Recherche autour du centre de la carte — localisez-vous pour chercher autour de vous.",
   poiGo:"Y aller",
-  poiCatsAll:{cafe:"café",mosque:"mosquée",rest:"aire de repos",fuel:"station-service",shop:"magasin",pharmacy:"pharmacie"},
+  poiCatsAll:{cafe:"café",mosque:"mosquée",rest:"aire de repos",fuel:"station-service",shop:"magasin",pharmacy:"pharmacie",food:"restauration",water:"source d’eau",park:"parc"},
   rpoi:"Lieux sur la route",
   rpoiSub:"Cafés, mosquées, aires de repos, stations, magasins et pharmacies sur votre route — alertes avant d'y arriver",
   rpoiOn:"Alertes lieux activées",rpoiOff:"Alertes lieux coupées",
@@ -697,14 +707,14 @@ const T={
   backRoute:"You are back on the route. Keep going.",
   arrivedVoice:"You have arrived at your destination. Enjoy.",
   poi:"Places near you",poiSub:"Café, mosque or rest place near your position — tap to make it your destination",
-  poiCats:{cafe:"café",mosque:"mosque",rest:"rest place"},
+  poiCats:{cafe:"café",mosque:"mosque",rest:"rest place",food:"food",water:"water spring",park:"park"},
   poiLoading:c=>`Looking for a ${c} nearby…`,
   poiNone:c=>`No ${c} found nearby on the map. Try another place or get closer to a town.`,
   poiErr:"We could not search right now. Check your internet and try again.",
   poiOffline:"Searching for nearby places needs internet.",
   poiFromMap:"Searching around the map centre — locate yourself to search right around you.",
   poiGo:"Go there",
-  poiCatsAll:{cafe:"café",mosque:"mosque",rest:"rest place",fuel:"fuel",shop:"shop",pharmacy:"pharmacy"},
+  poiCatsAll:{cafe:"café",mosque:"mosque",rest:"rest place",fuel:"fuel",shop:"shop",pharmacy:"pharmacy",food:"food",water:"water spring",park:"park"},
   rpoi:"Places on the route",
   rpoiSub:"Cafés, mosques, rest places, fuel, shops and pharmacies on your route — we alert you before you reach them",
   rpoiOn:"Place alerts on",rpoiOff:"Place alerts off",
@@ -1213,9 +1223,12 @@ $("langBtn").onclick=()=>{lang=lang==="ar"?"fr":lang==="fr"?"en":"ar";
 $("placeSel").onchange=e=>{if(e.target.value!=="")goPlace(Number(e.target.value))};
 
 /* ---------- POI along the route + approach alerts ---------- */
-const RPOI_ICONS={cafe:"☕",mosque:"🕌",rest:"🌳",fuel:"⛽",shop:"🛒",pharmacy:"💊"};
+const RPOI_ICONS={cafe:"☕",mosque:"🕌",rest:"🌳",fuel:"⛽",shop:"🛒",pharmacy:"💊",food:"🍽️",water:"💧",park:"🏞️"};
 function poiCategory(tags){
-  if(tags.amenity==="cafe"||tags.amenity==="restaurant")return "cafe";
+  if(tags.amenity==="restaurant"||tags.amenity==="fast_food")return "food";
+  if(tags.amenity==="cafe")return "cafe";
+  if(tags.natural==="spring"||tags.amenity==="drinking_water")return "water";
+  if(tags.leisure==="park"||tags.leisure==="nature_reserve")return "park";
   if(tags.amenity==="place_of_worship")return "mosque";
   if(tags.amenity==="fuel")return "fuel";
   if(tags.amenity==="pharmacy")return "pharmacy";
@@ -1244,6 +1257,9 @@ async function fetchRoutePois(){
     +`nwr["highway"~"^(rest_area|services)$"](${around});`
     +`nwr["tourism"="picnic_site"](${around});`
     +`nwr["shop"~"^(supermarket|convenience)$"](${around});`
+    +`nwr["amenity"~"^(restaurant|fast_food|drinking_water)$"](${around});`
+    +`nwr["natural"="spring"](${around});`
+    +`nwr["leisure"~"^(park|nature_reserve)$"](${around});`
     +`);out center tags 250;`;
   status.textContent=t.rpoiLoading;
   if(routePoiAbort)routePoiAbort.abort();
@@ -1347,7 +1363,7 @@ $("rpoiToggle").onclick=()=>{
   if(rpoiOn&&routePts)fetchRoutePois();
 };
 /* ---------- Nearby POI (OSM Overpass: cafe / mosque / rest) ---------- */
-const POI_ICONS={cafe:"☕",mosque:"🕌",rest:"🌳"};
+const POI_ICONS={cafe:"☕",mosque:"🕌",rest:"🌳",food:"🍽️",water:"💧",park:"🏞️"};
 function escHtml(x){return String(x).replace(/[&<>"']/g,c=>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function findPoi(cat){
@@ -1362,7 +1378,10 @@ async function findPoi(cat){
   const filters={
     cafe:`["amenity"~"^(cafe|restaurant)$"]`,
     mosque:`["amenity"="place_of_worship"]["religion"="muslim"]`,
-    rest:`["highway"~"^(rest_area|services)$"]`
+    rest:`["highway"~"^(rest_area|services)$"]`,
+    food:`["amenity"~"^(restaurant|fast_food)$"]`,
+    water:`["natural"="spring"]`,
+    park:`["leisure"~"^(park|nature_reserve)$"]`
   };
   let q;
   if(cat==="rest")
@@ -1370,6 +1389,8 @@ async function findPoi(cat){
       +`way${filters.rest}(around:${R},${la},${lo});`
       +`node["tourism"="picnic_site"](around:${R},${la},${lo});`
       +`way["tourism"="picnic_site"](around:${R},${la},${lo}););out center tags 80;`;
+  else if(cat==="water")
+    q=`[out:json][timeout:25];(node["natural"="spring"](around:${R},${la},${lo});node["amenity"="drinking_water"](around:${R},${la},${lo}););out center tags 80;`;
   else
     q=`[out:json][timeout:25];(node${filters[cat]}(around:${R},${la},${lo});`
       +`way${filters[cat]}(around:${R},${la},${lo}););out center tags 80;`;
