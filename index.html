@@ -1183,8 +1183,7 @@ async function downloadOffline(i,btn){
 }
 function renderPlaces(){
   renderPlaceMarkers();
-  $("placeCards").innerHTML=PLACES.map((p,i)=>{const off=offlineInfo(i);return
-    `<div class="place" role="button" tabindex="0" data-i="${i}" style="${p.img?`background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)),url(${p.img})`:''}">
+  $("placeCards").innerHTML=PLACES.map((p,i)=>{const off=offlineInfo(i);return `<div class="place" role="button" tabindex="0" data-i="${i}" style="${p.img?`background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)),url(${p.img})`:''}">
        <span class="pin">${PIN}</span><b>${p[lang]}</b>
        <span>${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</span>
        ${off?`<span class="offline-ok">✅ محمّلة بلا إنترنت • ${new Date(off.at).toLocaleDateString()}</span>`:`<button class="offline-btn" type="button" data-off="${i}">⬇️ حمّل بلا إنترنت</button>`}
