@@ -1374,7 +1374,7 @@ async function findPoi(cat){
   status.textContent=(pos?"":t.poiFromMap+" ")+t.poiLoading(t.poiCats[cat]);
   list.innerHTML="";
   poiMarkers.forEach(m=>map.removeLayer(m));poiMarkers=[];
-  const R=6000,la=center.lat.toFixed(5),lo=center.lon.toFixed(5);
+  const R=4000,la=center.lat.toFixed(5),lo=center.lon.toFixed(5);
   const filters={
     cafe:`["amenity"~"^(cafe|restaurant)$"]`,
     mosque:`["amenity"="place_of_worship"]["religion"="muslim"]`,
@@ -1409,7 +1409,10 @@ async function findPoi(cat){
       data=await res.json();break;
     }catch(e){if(e&&e.name==="AbortError")return}
   }
-  if(!data){status.textContent=t.poiErr;return}
+  if(!data){
+    try{const cached=JSON.parse(localStorage.getItem("atlasPoiCache:"+cat)||"null");
+      if(cached&&cached.length){renderPoi(cat,cached);status.textContent=t.poiErr;return}}catch(e){}
+    status.textContent=t.poiErr;return}
   const seen=new Set(),items=[];
   for(const el of (data.elements||[])){
     const lat=el.lat??(el.center&&el.center.lat);
@@ -1424,6 +1427,13 @@ async function findPoi(cat){
   items.sort((a,b)=>a.dist-b.dist);
   const top=items.slice(0,12);
   if(!top.length){status.textContent=t.poiNone(t.poiCats[cat]);return}
+  try{localStorage.setItem("atlasPoiCache:"+cat,JSON.stringify(top))}catch(e){}
+  renderPoi(cat,top);
+}
+function renderPoi(cat,top){
+  const t=T[lang],status=$("poiStatus"),list=$("poiList");
+  const center=pos||{lat:map.getCenter?map.getCenter().lat:31.35,lon:map.getCenter?map.getCenter().lng:-7.85};
+  top.forEach(it=>{if(it.dist==null)it.dist=hav(center,it)});
   status.textContent="";
   list.innerHTML=top.map((it,i)=>
     `<button class="poi-item" type="button" data-poi-i="${i}">
