@@ -193,14 +193,14 @@ h2{margin:0;font-size:clamp(20px,5vw,26px);font-weight:950;letter-spacing:-.02em
 select{width:100%;font:inherit;font-weight:750;padding:14px 16px;border-radius:16px;
   border:1px solid var(--line);background:var(--surface);color:var(--text);margin-bottom:12px}
 .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.place{text-align:start;padding:16px;border-radius:20px;background:var(--card);
+.place{position:relative;overflow:hidden;text-align:start;padding:16px;border-radius:20px;background:var(--card);min-height:150px;color:#fff;background-size:cover;background-position:center;
   border:1px solid var(--line);color:var(--text);box-shadow:0 8px 22px rgba(0,0,0,.08);
   transition:transform .15s ease,border-color .15s ease}
 .place:hover{transform:translateY(-2px);border-color:var(--accent)}
 .place .pin{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px;
   background:linear-gradient(145deg,#14532d,#22c55e);color:#fff}
 .place .pin svg{width:20px;height:20px}
-.place b{display:block;font-size:16px;line-height:1.35}
+.place b{display:block;font-size:18px;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .place span{display:block;margin-top:3px;font-size:12px;color:var(--muted);font-weight:700;direction:ltr;text-align:start;
   font-variant-numeric:tabular-nums}
 .place.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,224,111,.25)}
@@ -509,23 +509,23 @@ footer a{color:var(--accent);font-weight:850}
 <script>
 "use strict";
 const PLACES=[
- {ar:"مراكش",fr:"Marrakech",en:"Marrakech",lat:31.6295,lon:-7.9811},
+ {img:"https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=800&q=80&auto=format&fit=crop",ar:"مراكش",fr:"Marrakech",en:"Marrakech",lat:31.6295,lon:-7.9811},
  {ar:"آيت أورير",fr:"Aït Ourir",en:"Aït Ourir",lat:31.5650,lon:-7.6660},
- {ar:"أوريكا (ستي فاطمة)",fr:"Ourika (Setti Fatma)",en:"Ourika (Setti Fatma)",lat:31.2270,lon:-7.6710},
+ {img:"https://upload.wikimedia.org/wikipedia/commons/5/55/Ourika_Duras.jpg",ar:"أوريكا (ستي فاطمة)",fr:"Ourika (Setti Fatma)",en:"Ourika (Setti Fatma)",lat:31.2270,lon:-7.6710},
  {ar:"إمليل",fr:"Imlil",en:"Imlil",lat:31.1350,lon:-7.9190},
- {ar:"جبل توبقال",fr:"Mont Toubkal",en:"Mount Toubkal",lat:31.0595,lon:-7.9160},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Mount_Toubkal_in_Winter.jpg/960px-Mount_Toubkal_in_Winter.jpg",ar:"جبل توبقال",fr:"Mont Toubkal",en:"Mount Toubkal",lat:31.0595,lon:-7.9160},
  {ar:"أوكايمدن",fr:"Oukaïmeden",en:"Oukaïmeden",lat:31.2040,lon:-7.8550},
- {ar:"أسني",fr:"Asni",en:"Asni",lat:31.2470,lon:-7.9830},
- {ar:"أمزميز",fr:"Amizmiz",en:"Amizmiz",lat:31.2130,lon:-8.2510},
- {ar:"آيت بن حدو",fr:"Aït Benhaddou",en:"Aït Benhaddou",lat:31.0470,lon:-7.1319},
- {ar:"ورزازات",fr:"Ouarzazate",en:"Ouarzazate",lat:30.9335,lon:-6.9370},
- {ar:"دمنات",fr:"Demnate",en:"Demnate",lat:31.7330,lon:-7.0000},
- {ar:"أوزود",fr:"Ouzoud",en:"Ouzoud",lat:32.0140,lon:-6.7190},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Asni-Nicolas_L%C5%93uillet-crop.jpg/960px-Asni-Nicolas_L%C5%93uillet-crop.jpg",ar:"أسني",fr:"Asni",en:"Asni",lat:31.2470,lon:-7.9830},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Taadroucht_Regraga_Amizmiz.jpg/960px-Taadroucht_Regraga_Amizmiz.jpg",ar:"أمزميز",fr:"Amizmiz",en:"Amizmiz",lat:31.2130,lon:-8.2510},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ksar_A%C3%AFt_Benhaddou%2C_Marocco_%28%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%2C_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93%29.jpg/960px-Ksar_A%C3%AFt_Benhaddou%2C_Marocco_%28%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%2C_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93%29.jpg",ar:"آيت بن حدو",fr:"Aït Benhaddou",en:"Aït Benhaddou",lat:31.0470,lon:-7.1319},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Kasbah_Taourirt_in_Ouarzazate_2011.jpg/960px-Kasbah_Taourirt_in_Ouarzazate_2011.jpg",ar:"ورزازات",fr:"Ouarzazate",en:"Ouarzazate",lat:30.9335,lon:-6.9370},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/J4x-EoM9V4dnedTr0DYA_6K8ld0.jpg/960px-J4x-EoM9V4dnedTr0DYA_6K8ld0.jpg",ar:"دمنات",fr:"Demnate",en:"Demnate",lat:31.7330,lon:-7.0000},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Ouzoud_waterfalls_from_below.jpeg/960px-Ouzoud_waterfalls_from_below.jpeg",ar:"أوزود",fr:"Ouzoud",en:"Ouzoud",lat:32.0140,lon:-6.7190},
  {ar:"أكافاي",fr:"Agafay",en:"Agafay",lat:31.4167,lon:-8.1833},
- {ar:"لالة تاكركوست",fr:"Lalla Takerkoust",en:"Lalla Takerkoust",lat:31.3500,lon:-8.1333},
- {ar:"تحناوت",fr:"Tahanaout",en:"Tahanaout",lat:31.3667,lon:-7.9500},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/LallaTakerkoust%2Ctown.jpg/960px-LallaTakerkoust%2Ctown.jpg",ar:"لالة تاكركوست",fr:"Lalla Takerkoust",en:"Lalla Takerkoust",lat:31.3500,lon:-8.1333},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Tahanaout-maroc.jpg/960px-Tahanaout-maroc.jpg",ar:"تحناوت",fr:"Tahanaout",en:"Tahanaout",lat:31.3667,lon:-7.9500},
  {ar:"مولاي إبراهيم",fr:"Moulay Brahim",en:"Moulay Brahim",lat:31.2667,lon:-7.9833},
- {ar:"تيزي نتيشكا",fr:"Tizi n'Tichka",en:"Tizi n'Tichka",lat:31.2833,lon:-7.3833},
+ {img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Tizi_n%27Tichka.jpg/960px-Tizi_n%27Tichka.jpg",ar:"تيزي نتيشكا",fr:"Tizi n'Tichka",en:"Tizi n'Tichka",lat:31.2833,lon:-7.3833},
  {ar:"تلويت",fr:"Telouet",en:"Telouet",lat:31.2833,lon:-7.2333},
  {ar:"هضبة كيك",fr:"Plateau du Kik",en:"Kik Plateau",lat:31.2167,lon:-7.9833},
  {ar:"مركز الاستقبال الحارتي (جليز)",fr:"Centre d’accueil Harti (Guéliz)",en:"Harti Reception Centre (Guéliz)",lat:31.6340,lon:-8.0080}
@@ -1174,7 +1174,7 @@ function renderPlaceMarkers(){
 function renderPlaces(){
   renderPlaceMarkers();
   $("placeCards").innerHTML=PLACES.map((p,i)=>
-    `<button class="place" type="button" data-i="${i}">
+    `<button class="place" type="button" data-i="${i}" style="${p.img?`background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)),url(${p.img})`:''}">
        <span class="pin">${PIN}</span><b>${p[lang]}</b>
        <span>${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</span>
      </button>`).join("");
