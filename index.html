@@ -146,7 +146,7 @@ html[data-theme="light"] .poi-alert{background:linear-gradient(145deg,#fff7d6,#f
 .rpoi-toggle.on{background:linear-gradient(145deg,#e8c15a,#c9971f);color:#2a1d00;border-color:transparent}
 .rpoi-toggle svg{width:21px;height:21px}
 .poi-pin{background:transparent;border:0}
-.place-label{background:rgba(6,40,24,.88);color:#fff;border:0;border-radius:999px;padding:2px 8px;font-weight:850;font-size:11px;box-shadow:none}
+.place-label{background:rgba(6,40,24,.88);color:#fff;border:0;border-radius:999px;padding:1px 6px;font-weight:850;font-size:10px;box-shadow:none;white-space:nowrap}
 .place-label:before{display:none}
 .poi-pin div{width:32px;height:32px;border-radius:50%;background:#0e4a2c;border:3px solid #fff;
   box-shadow:0 8px 18px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font-size:15px}
@@ -790,16 +790,16 @@ if(window.L&&L.Icon&&L.Icon.Default)L.Icon.Default.mergeOptions({
 const map=L.map("map").setView([31.35,-7.85],9);
 const TILE_LAYERS={
   map:()=>L.layerGroup([
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-      {maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap contributors © CARTO"}),
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {maxZoom:19,attribution:"© OpenStreetMap contributors"}),
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
       {maxZoom:16,opacity:.32,attribution:"Hillshade © Esri"})
   ]),
   sat:()=>L.layerGroup([
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       {maxZoom:18,attribution:"Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics"}),
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png",
-      {maxZoom:19,subdomains:"abcd",attribution:"Labels © OpenStreetMap contributors © CARTO"})
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      {maxZoom:18,attribution:"Labels © Esri"})
   ])
 };
 let tileLayer=TILE_LAYERS[mapLayerName]().addTo(map);
