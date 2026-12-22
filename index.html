@@ -149,6 +149,8 @@ html[data-theme="light"] .poi-alert{background:linear-gradient(145deg,#fff7d6,#f
 .poi-pin div{width:32px;height:32px;border-radius:50%;background:#0e4a2c;border:3px solid #fff;
   box-shadow:0 8px 18px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font-size:15px}
 #map{height:46vh;min-height:320px;background:#dbe7dc;z-index:0}
+#mapSection:fullscreen{background:var(--bg);display:flex;flex-direction:column}
+#mapSection:fullscreen #map{height:auto;flex:1;min-height:0}
 .map-foot{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
 .map-foot .where{flex:1;min-width:180px}
 .map-foot .label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
@@ -320,6 +322,7 @@ footer a{color:var(--accent);font-weight:850}
       <button class="layer-btn" id="layerSatBtn" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>
         <span id="layerSatText">أقمار</span></button>
+      <button class="layer-btn" id="fullscreenBtn" type="button">⛶ <span>ملء الشاشة</span></button>
     </div>
     <div id="map"></div>
     <div class="map-foot" aria-live="polite">
@@ -774,10 +777,18 @@ if(window.L&&L.Icon&&L.Icon.Default)L.Icon.Default.mergeOptions({
   shadowUrl:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAApCAQAAAACach9AAACMUlEQVR4Ae3ShY7jQBAE0Aoz/f9/HTMzhg1zrdKUrJbdx+Kd2nD8VNudfsL/Th///dyQN2TH6f3y/BGpC379rV+S+qqetBOxImNQXL8JCAr2V4iMQXHGNJxeCfZXhSRBcQMfvkOWUdtfzlLgAENmZDcmo2TVmt8OSM2eXxBp3DjHSMFutqS7SbmemzBiR+xpKCNUIRkdkkYxhAkyGoBvyQFEJEefwSmmvBfJuJ6aKqKWnAkvGZOaZXTUgFqYULWNSHUckZuR1HIIimUExutRxwzOLROIG4vKmCKQt364mIlhSyzAf1m9lHZHJZrlAOMMztRRiKimp/rpdJDc9Awry5xTZCte7FHtuS8wJgeYGrex28xNTd086Dik7vUMscQOa8y4DoGtCCSkAKlNwpgNtphjrC6MIHUkR6YWxxs6Sc5xqn222mmCRFzIt8lEdKx+ikCtg91qS2WpwVfBelJCiQJwvzixfI9cxZQWgiSJelKnwBElKYtDOb2MFbhmUigbReQBV0Cg4+qMXSxXSyGUn4UbF8l+7qdSGnTC0XLCmahIgUHLhLOhpVCtw4CzYXvLQWQbJNmxoCsOKAxSgBJno75avolkRw8iIAFcsdc02e9iyCd8tHwmeSSoKTowIgvscSGZUOA7PuCN5b2BX9mQM7S0wYhMNU74zgsPBj3HU7wguAfnxxjFQGBE6pwN+GjME9zHY7zGp8wVxMShYX9NXvEWD3HbwJf4giO4CFIQxXScH1/TM+04kkBiAAAAAElFTkSuQmCC"});
 const map=L.map("map").setView([31.35,-7.85],9);
 const TILE_LAYERS={
-  map:()=>L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {maxZoom:18,attribution:"© OpenStreetMap contributors"}),
-  sat:()=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    {maxZoom:18,attribution:"Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics"})
+  map:()=>L.layerGroup([
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+      {maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap contributors © CARTO"}),
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
+      {maxZoom:16,opacity:.32,attribution:"Hillshade © Esri"})
+  ]),
+  sat:()=>L.layerGroup([
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {maxZoom:18,attribution:"Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics"}),
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png",
+      {maxZoom:19,subdomains:"abcd",attribution:"Labels © OpenStreetMap contributors © CARTO"})
+  ])
 };
 let tileLayer=TILE_LAYERS[mapLayerName]().addTo(map);
 function setMapLayer(name){
@@ -791,6 +802,8 @@ function setMapLayer(name){
 }
 $("layerMapBtn").onclick=()=>setMapLayer("map");
 $("layerSatBtn").onclick=()=>setMapLayer("sat");
+$("fullscreenBtn").onclick=async()=>{followMode=true;updateRouteUI();if(pos)drawPos(true);locate();try{await $("mapSection").requestFullscreen()}catch(e){}setTimeout(()=>map.invalidateSize(),300)};
+document.addEventListener("fullscreenchange",()=>setTimeout(()=>map.invalidateSize(),300));
 let marker=null,circle=null,destMarker=null,routeLine=null,straightLine=null;
 
 function drawPos(center){
