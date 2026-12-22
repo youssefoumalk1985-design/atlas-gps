@@ -3,7 +3,7 @@
 // - OSM + Esri satellite tiles: runtime cache of tiles the user actually viewed.
 //   NOTE: OpenStreetMap tile policy forbids bulk/offline downloading of
 //   tiles, so we only cache viewed tiles, capped, and never prefetch areas.
-const SHELL = "atlas-shell-v15";
+const SHELL = "atlas-shell-v16";
 const TILES = "atlas-tiles-v1";
 const MAX_TILES = 600;
 const SHELL_URLS = [
